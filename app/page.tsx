@@ -12,8 +12,8 @@ import "./site.css";
 import "./home.css";
 
 const latest: { id?: string; href: string; label: string; title: string; copy: string; spot: SpotName; tone: "sage" | "mist" | "sand" | "clay" }[] = [
-  { href: "/research/wave-ai/", label: "Research · 16 October 2026", title: "Can coupled oscillators act as memory for AI?", copy: "A month-long experiment published in full, including the results that did not work.", spot: "compass", tone: "sage" },
   { id: "press", href: "/press/codevalanche-open-source/", label: "Update · 20 December 2026", title: "Codevalanche is now open source.", copy: "The code of the desktop app is public on GitHub, so anyone can check what it does, build on it and help make it better.", spot: "news", tone: "clay" },
+  { href: "/research/wave-ai/", label: "Research · 16 October 2026", title: "Can coupled oscillators act as memory for AI?", copy: "A month-long experiment published in full, including the results that did not work.", spot: "compass", tone: "sage" },
   { id: "security", href: "/security/", label: "Security", title: "Your files, providers and permissions.", copy: "What stays on your PC, and what a hosted model can receive.", spot: "shield", tone: "mist" },
   { id: "changelog_archive", href: "/changelog/", label: "Release history · June–July 2026", title: "Twenty early-access builds for Windows.", copy: "Every early-access build, its date, and the one we pulled.", spot: "archive", tone: "sand" },
 ];
