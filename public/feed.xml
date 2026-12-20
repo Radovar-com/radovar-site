@@ -6,7 +6,14 @@
     <atom:link href="https://radovar.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Dated updates from Radovar, the company behind Codevalanche.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 16 Oct 2026 13:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Codevalanche is now open source</title>
+      <link>https://radovar.com/press/codevalanche-open-source/</link>
+      <guid isPermaLink="false">radovar-update-2026-12-20-open-source</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The code of the Codevalanche desktop app is public on GitHub under the Apache License 2.0. Why we opened it, what changes for the people who use it, and how to take part.</description>
+    </item>
     <item>
       <title>Can coupled oscillators act as memory for AI?</title>
       <link>https://radovar.com/research/wave-ai/</link>

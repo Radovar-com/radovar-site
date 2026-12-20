@@ -14,6 +14,7 @@ const page = {
 export const metadata = createPageMetadata(page);
 
 const news: { date: string; iso: string; kind: string; href: string; target?: string; title: string; copy: string }[] = [
+  { date: "20 December 2026", iso: "2026-12-20", kind: "Company", href: "/press/codevalanche-open-source/", title: "Codevalanche is now open source.", copy: "The code of the Codevalanche desktop app is public on GitHub under the Apache License 2.0. Why we opened it, what changes for the people who use it, and how to take part." },
   { date: "13 November 2026", iso: "2026-11-13", kind: "Product", href: "/press/codevalanche-1-1-68/", title: "Codevalanche 1.1.68: from one conversation to a whole project.", copy: "Projects led by a Coordinator that runs several agents in parallel, local models in conversations, a natural voice, every AI account in one place and a lighter app. Available now for Windows." },
   { date: "16 October 2026", iso: "2026-10-16", kind: "Research", href: "/research/wave-ai/", title: "Can coupled oscillators act as memory for AI?", copy: "A month-long experiment, published in full: the setup, the controls, every result including the negative ones, and what we will not claim." },
   { date: "16 October 2026", iso: "2026-10-16", kind: "Company", href: "/company/", target: "company", title: "A new radovar.com.", copy: "The site now introduces Radovar as the company and Codevalanche as its first product. Codevalanche stays in early access for Windows. We are working on a new version, not yet published, and public downloads are in preparation." },
