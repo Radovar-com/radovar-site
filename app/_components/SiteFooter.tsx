@@ -5,9 +5,10 @@ import { LandscapeScene } from "./LandscapeScene";
 import { MotionObserver } from "./Motion";
 import "../motion.css";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { GitHubMark } from "./GitHubMark";
 
 const columns = [
-  { title: "Product", links: [{ href: "/codevalanche/", label: "Codevalanche" }, { href: "/docs/", label: "Product guide" }, { href: "/changelog/", label: "Release history" }, { href: "https://codevalanche.com", label: "codevalanche.com" }] },
+  { title: "Product", links: [{ href: "/codevalanche/", label: "Codevalanche" }, { href: "/docs/", label: "Product guide" }, { href: "/changelog/", label: "Release history" }, { href: "https://codevalanche.com", label: "codevalanche.com" }, { href: "https://github.com/Radovar-com/Codevalanche", label: "Source code" }] },
   { title: "Company", links: [{ href: "/company/", label: "About Radovar" }, { href: "/press/", label: "Updates" }, { href: "/research/", label: "Research" }, { href: "/security/", label: "Security" }, { href: "mailto:info@radovar.com", label: "Contact" }] },
   { title: "Legal", links: [{ href: "/privacy/", label: "Privacy" }, { href: "/terms/", label: "Terms" }] },
 ];
@@ -26,6 +27,7 @@ export function SiteFooter() {
             <p>Questions, press or partnerships?<br />Write to us.</p>
             <a className="footer__mail" href="mailto:info@radovar.com" data-analytics-action="contact" data-analytics-contact="info" data-analytics-placement="footer">info@radovar.com</a>
             <a className="footer__social" href="https://x.com/radovarcom" target="_blank" rel="me noopener noreferrer" aria-label="Radovar on X (opens in a new tab)">Follow us on X <span aria-hidden="true">@radovarcom</span></a>
+            <a className="footer__social footer__github" href="https://github.com/Radovar-com/Codevalanche" rel="noopener" aria-label="Codevalanche source code on GitHub"><GitHubMark size={13} /> Codevalanche on GitHub</a>
           </div>
           <div className="scenic-footer__navigation">
             {columns.map((column) => <nav key={column.title} className="footer__col" aria-labelledby={`footer-${column.title}`}><h2 id={`footer-${column.title}`}>{column.title}</h2><ul>{column.links.map((link) => <li key={link.href}><Link href={link.href} data-analytics-action={link.href.startsWith("https:") ? "product" : link.href.startsWith("mailto:") ? "contact" : link.href.includes("#") ? "anchor" : "footer"} data-analytics-target={footerTargets[link.href]} data-analytics-section-id="footer" data-analytics-placement="footer">{link.label}</Link></li>)}{column.title === "Legal" ? <li><ManageCookies /></li> : null}</ul></nav>)}
