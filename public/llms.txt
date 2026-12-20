@@ -9,6 +9,7 @@
 - Changed files, diffs and checks are shown next to the conversation that produced them, before the user keeps a change.
 - Status: available for Windows from https://codevalanche.com/. Version 1.0.1 was published on 20 October 2026; the current version is 1.1.75, published on 25 November 2026. Before that, twenty early-access builds were published between 17 June and 2 July 2026.
 - "Local-first" describes the project workspace. When a hosted model is used, the prompt and relevant file context go to that provider.
+- Open source: the desktop app's code is public under the Apache License 2.0 at https://github.com/Radovar-com/Codevalanche
 - Product website: https://codevalanche.com/
 
 ## How Radovar and Codevalanche handle data
@@ -29,6 +30,7 @@
 - [Research](https://radovar.com/research/): experiments we run, published in full with methods, controls and limits.
 - [Research: can coupled oscillators act as memory for AI?](https://radovar.com/research/wave-ai/): a month-long experiment with its setup, controls, results and limits.
 - [Release history](https://radovar.com/changelog/): the early-access builds of June and July 2026 and their dates.
+- [Codevalanche is now open source](https://radovar.com/press/codevalanche-open-source/): why the desktop app's code is public and how to take part.
 - [Updates](https://radovar.com/press/): dated updates, company facts and logos.
 - [Privacy](https://radovar.com/privacy/) and [Terms](https://radovar.com/terms/).
 

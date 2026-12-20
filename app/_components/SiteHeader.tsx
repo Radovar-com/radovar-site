@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { RadovarBrand } from "./RadovarBrand";
+import { GitHubMark } from "./GitHubMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,6 +14,7 @@ const NAV: { id?: string; href: string; label: string }[] = [
   { id: "docs", href: "/docs/", label: "Docs" },
 ];
 const PRODUCT = "https://codevalanche.com";
+const SOURCE = "https://github.com/Radovar-com/Codevalanche";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -80,6 +82,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <a className="nav__github" href={SOURCE} rel="noopener" aria-label="Codevalanche source code on GitHub" title="Source code on GitHub">
+          <GitHubMark size={18} />
+        </a>
         <a className="nav__cta" href={PRODUCT} data-analytics-action="product" data-analytics-placement="header" data-analytics-section-id="codevalanche">Try Codevalanche</a>
         <details
           className="nav__menu"
@@ -118,6 +123,7 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            <a href={SOURCE} rel="noopener">Source code on GitHub</a>
             <a className="nav__mobile-product" href={PRODUCT} data-analytics-action="product" data-analytics-placement="header" data-analytics-section-id="codevalanche">Try Codevalanche</a>
           </nav>
         </details>
