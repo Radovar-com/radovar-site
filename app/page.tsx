@@ -5,7 +5,6 @@ import { SiteFooter } from "./_components/SiteFooter";
 import { PageSchema } from "./_components/PageSchema";
 import { CODEVALANCHE, SITE_DESCRIPTION } from "./_lib/site-metadata";
 import { AppShot, Terrain } from "./_components/AppShot";
-import { HeroDecision } from "./_components/HeroDecision";
 import { LandscapeScene } from "./_components/LandscapeScene";
 import { Flight } from "./_components/Motion";
 import { ProductExplorer } from "./_components/ProductExplorer";
@@ -37,7 +36,16 @@ export default function HomePage() {
                 <a className="action-link" href={CODEVALANCHE.source} rel="noopener">Read the code</a>
               </div>
             </div>
-            <HeroDecision />
+            <AppShot
+              className="intro-shot"
+              src="/media/codevalanche/task-review-light.webp"
+              darkSrc="/media/codevalanche/task-review-dark.webp"
+              mobileSrc="/media/codevalanche/task-review-detail-light.webp"
+              mobileDarkSrc="/media/codevalanche/task-review-detail-dark.webp"
+              mobileSize={[1200, 1068]}
+              alt="Codevalanche with a sample project: the conversation with the agent and the changes it made, ready for review."
+              priority
+            />
           </div>
         </section>
 

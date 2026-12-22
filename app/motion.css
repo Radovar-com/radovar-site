@@ -5,11 +5,11 @@
  */
 @media (prefers-reduced-motion:no-preference) {
   /* Introduction: rises in on first paint, no JS needed. */
-  .introduction h1 > *, .intro-row > *, .introduction .decision { animation:motion-rise .95s cubic-bezier(.2,.7,.2,1) both; }
+  .introduction h1 > *, .intro-row > *, .intro-shot { animation:motion-rise .95s cubic-bezier(.2,.7,.2,1) both; }
   .introduction h1 > em { animation-delay:.08s; }
   .intro-row > .intro-lead { animation-delay:.18s; }
   .intro-row > .intro-actions { animation-delay:.26s; }
-  .introduction .decision { animation-delay:.36s; }
+  .intro-shot { animation-delay:.36s; }
 
   /* Sections rise into place the first time they scroll into view. */
   html.motion [data-motion="reveal"] { transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--motion-i, 0) * 90ms); }

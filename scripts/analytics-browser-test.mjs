@@ -1,5 +1,5 @@
 // The site asks nothing about analytics, keeps nothing in the browser and clears what the
-// retired optional analytics left behind. Also covers the home page's "You decide" example.
+// retired optional analytics left behind.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -60,24 +60,11 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px ${route} fits the screen`);
       assert.deepEqual(await ctx.cookies(), [], `${route}: sets no cookie`);
     }
-
-    const example = page.getByRole('region', { name: 'Example: you decide what an agent may do' });
-    const press = name => example.getByRole('button', { name, exact: true }).click();
-    const says = text => example.getByRole('heading', { name: text }).waitFor();
-    const size = () => example.evaluate(element => element.offsetHeight);
-    await says('The agent wants to run a command.');
-    const height = await size();
-    for (const [button, text] of [['Deny', 'The command did not run.'], ['Start again', 'The agent wants to run a command.'], ['Allow once', 'It ran. Now read what changed.'], ['Undo it', 'The file is back as it was.'], ['Start again', 'The agent wants to run a command.'], ['Allow once', 'It ran. Now read what changed.'], ['Keep the change', 'The change stays, because you said so.']]) {
-      await press(button);
-      await says(text);
-      assert.equal(await example.evaluate(element => element.contains(document.activeElement)), true, `focus stays in the example after ${button}`);
-      if (width >= 390) assert.ok(await size() - height <= 40, `the example does not jump after ${button}: ${await size()} from ${height}`);
-    }
     await ctx.close();
   }
   assert.deepEqual(outside, [], 'nothing is requested from another host on a local copy');
   assert.deepEqual(errors, []);
-  console.log('PASS no analytics question, no cookies, old analytics data cleared; the example works at 320, 390 and 1440px.');
+  console.log('PASS no analytics question, no cookies, old analytics data cleared; pages fit at 320, 390 and 1440px.');
 } finally {
   await browser.close();
   server.closeAllConnections();

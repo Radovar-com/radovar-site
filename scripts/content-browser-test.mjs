@@ -29,7 +29,7 @@ try {
     await ready(page, '/');
     check(await page.locator('.intro-kicker').count() === 0 && !(await page.locator('.introduction').innerText()).includes('Software by Radovar'), `${width}/${colorScheme}: rejected hero label removed`);
     const intro = page.locator('.introduction');
-    check(await intro.locator('.app-shot').count() === 0 && await intro.locator('.decision').count() === 1 && (await intro.locator('.decision__label').innerText()).toLowerCase().includes('example') && (await intro.locator('h1').innerText()).includes('Radovar'), `${width}/${colorScheme}: hero names Radovar and labels the decision as an example`);
+    check(await intro.locator('.intro-shot').count() === 1 && await intro.locator('.intro-shot img').first().evaluate(image => image.alt.includes('sample project')) && (await intro.locator('h1').innerText()).includes('Radovar'), `${width}/${colorScheme}: hero names Radovar and shows the app`);
     await page.locator('#codevalanche .feature .app-shot').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('#codevalanche .feature .app-shot__img')].some(image => image.offsetParent && image.complete && image.naturalWidth > 0));
     const productShot = await page.locator('#codevalanche .feature .app-shot__img').evaluateAll(images => images.filter(image => image.offsetParent).map(image => ({ src: image.currentSrc, alt: image.alt })));
@@ -79,7 +79,7 @@ try {
     const fit = await page.evaluate(() => {
       const intro = document.querySelector('.introduction'), h1 = intro.querySelector('h1'), box = h1.getBoundingClientRect();
       const lines = [...h1.children].map(part => { const range = document.createRange(); range.selectNodeContents(part); return range.getBoundingClientRect(); });
-      const below = [...intro.querySelectorAll('.intro-lead, .intro-actions a, .decision')].map(element => element.getBoundingClientRect());
+      const below = [...intro.querySelectorAll('.intro-lead, .intro-actions a, .intro-shot')].map(element => element.getBoundingClientRect());
       return lines.every(line => line.left >= box.left - 1 && line.right <= box.right + 1) && below.every(rect => rect.top >= box.bottom - 1)
         && [...document.querySelectorAll('.intro-story li')].every(item => item.scrollWidth <= item.clientWidth + 1);
     });
