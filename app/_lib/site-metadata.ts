@@ -10,6 +10,17 @@ export const CODEVALANCHE = {
   source: "https://github.com/Radovar-com/Codevalanche",
 };
 
+/**
+ * The app pictures. Compare them with every new release: if the app looks different, take new ones into a
+ * folder named after that version; then write the version you compared with in checkedAgainst (a test asks for it).
+ */
+export const CODEVALANCHE_SHOTS = {
+  takenFrom: "1.1.90",
+  checkedAgainst: "1.1.90",
+};
+
+export const shotPath = (file: string) => `/media/codevalanche/${CODEVALANCHE_SHOTS.takenFrom}/${file}`;
+
 export const SITE_URL = "https://radovar.com";
 export const HOME_TITLE = "Radovar | Makers of Codevalanche, an AI coding workspace";
 export const SITE_DESCRIPTION = "Radovar builds software that keeps people in charge of AI agents. Discover Codevalanche, our desktop workspace for AI-assisted development.";

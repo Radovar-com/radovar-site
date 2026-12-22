@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { AppShot } from "./AppShot";
 import { trackFeature } from "../analytics/config";
+import { shotPath } from "../_lib/site-metadata";
 
 const views = [
-  { name: "Your project", title: "Give the task a home.", copy: "Open a folder that is already on your PC and describe the change in plain words. Each task keeps its own conversation, so you can come back to it without starting from scratch.", image: "task-brief.webp", detail: ["task-brief-detail.webp", 1000, 882] as const, alt: "Codevalanche with a sample project open and a task typed into the message box, ready to send." },
-  { name: "Your agents", title: "Choose how the work runs.", copy: "Connect the AI providers and accounts you already use, or a supported local model. Your project and conversation stay the same when you switch.", image: "ai-providers.webp", detail: ["ai-providers-detail.webp", 1000, 1032] as const, alt: "Codevalanche settings listing AI providers such as OpenAI, Anthropic, Google and DeepSeek, each ready to connect." },
-  { name: "Your review", title: "Check what actually changed.", copy: "Read the exact changes in every file and the result of the checks before you decide what to keep.", image: "changes.webp", detail: ["changes-detail.webp", 1000, 1092] as const, alt: "Codevalanche showing the line-by-line changes an agent made to two files in a sample project." },
+  { name: "Your project", title: "Give the task a home.", copy: "Open a folder that is already on your PC and describe the change in plain words. Each task keeps its own conversation, so you can come back to it without starting from scratch.", image: "task-brief", alt: "Codevalanche with a sample project open and a task typed into the message box, ready to send." },
+  { name: "Your agents", title: "Choose how the work runs.", copy: "Connect the AI providers and accounts you already use, or a supported local model. Your project and conversation stay the same when you switch.", image: "choose-agent", alt: "Codevalanche with the model list open: tabs for Claude, Codex, Gemini and local models, and Opus 5.6 selected." },
+  { name: "Your review", title: "Check what actually changed.", copy: "Read the exact changes in every file and the result of the checks before you decide what to keep.", image: "changes", alt: "Codevalanche showing the line-by-line changes an agent made to two files in a sample project." },
 ];
 
 export function ProductExplorer() {
@@ -37,7 +38,7 @@ export function ProductExplorer() {
           <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="product_panel" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
         </div>
       </div>
-      <AppShot key={view.image} className="explorer-shot" src={`/media/codevalanche/${view.image}`} mobileSrc={`/media/codevalanche/${view.detail[0]}`} mobileSize={[view.detail[1], view.detail[2]]} alt={view.alt} caption="Codevalanche with a sample project." />
+      <AppShot key={view.image} className="explorer-shot" src={shotPath(`${view.image}-light.webp`)} darkSrc={shotPath(`${view.image}-dark.webp`)} mobileSrc={shotPath(`${view.image}-detail-light.webp`)} mobileDarkSrc={shotPath(`${view.image}-detail-dark.webp`)} alt={view.alt} caption="Codevalanche with a sample project." />
     </div>
   );
 }

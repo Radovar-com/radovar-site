@@ -5,16 +5,21 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { CODEVALANCHE_SHOTS } from '../app/_lib/site-metadata.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const directory = path.join(root, 'public/media/codevalanche');
-const prefix = '/media/codevalanche/';
+const shots = path.join(root, 'public/media/codevalanche');
+const directory = path.join(shots, CODEVALANCHE_SHOTS.takenFrom);
+const prefix = `/media/codevalanche/${CODEVALANCHE_SHOTS.takenFrom}/`;
 const originals = [
   'approval-detail.webp',
   'approval-detail-dark.webp',
-  'task-brief-detail.webp',
-  'ai-providers-detail.webp',
-  'changes-detail.webp',
+  'task-brief-detail-light.webp',
+  'task-brief-detail-dark.webp',
+  'choose-agent-detail-light.webp',
+  'choose-agent-detail-dark.webp',
+  'changes-detail-light.webp',
+  'changes-detail-dark.webp',
   'task-review-detail-light.webp',
   'task-review-detail-dark.webp',
 ];
@@ -68,7 +73,7 @@ for (const filename of originals) {
   audit.sources.push(source);
 }
 
-await writeIfChanged(path.join(directory, 'responsive-shots.json'), JSON.stringify(manifest, null, 2) + '\n');
+await writeIfChanged(path.join(shots, 'responsive-shots.json'), JSON.stringify(manifest, null, 2) + '\n');
 const report = process.argv.find(argument => argument.startsWith('--report='))?.slice('--report='.length);
 if (report) {
   const reportPath = path.resolve(root, report);

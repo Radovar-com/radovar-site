@@ -18,6 +18,12 @@ npm run build      # writes out/
 
 Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`. Changes reach `main` through reviewed pull requests.
 
+## After a Codevalanche release
+
+1. Write the new version and date in `app/_lib/site-metadata.ts` and `public/llms.txt`.
+2. Compare the pictures in `public/media/codevalanche/` with the new release. If the app looks different, take new ones with sample data, put them in a folder named after the version and run `node scripts/build-responsive-shots.mjs`.
+3. Set `checkedAgainst` in `app/_lib/site-metadata.ts`. `node --test scripts/*.test.mjs` fails until this is done.
+
 ## Structure
 
 - `app/page.tsx` – home
