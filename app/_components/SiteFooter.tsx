@@ -15,10 +15,11 @@ const columns = [
 
 const footerTargets: Record<string, string> = { "/docs/": "docs", "/changelog/": "changelog_archive", "/releases/": "releases_archive", "/codevalanche/": "codevalanche", "/company/": "company", "/press/": "press", "/security/": "security", "/privacy/": "privacy", "/terms/": "terms" };
 
-export function SiteFooter() {
+/** `plain` drops the landscape on the home page, where the same artwork already opens the page. */
+export function SiteFooter({ plain = false }: { plain?: boolean }) {
   return (
-    <footer className="footer scenic-footer" data-analytics-section="footer">
-      <LandscapeScene variant="footer" />
+    <footer className={plain ? "footer scenic-footer scenic-footer--plain" : "footer scenic-footer"} data-analytics-section="footer">
+      {plain ? null : <LandscapeScene variant="footer" />}
       <MotionObserver />
       <div className="shell scenic-footer__content">
         <div className="scenic-footer__top">
@@ -33,7 +34,7 @@ export function SiteFooter() {
             {columns.map((column) => <nav key={column.title} className="footer__col" aria-labelledby={`footer-${column.title}`}><h2 id={`footer-${column.title}`}>{column.title}</h2><ul>{column.links.map((link) => <li key={link.href}><Link href={link.href} data-analytics-action={link.href.startsWith("https:") ? "product" : link.href.startsWith("mailto:") ? "contact" : link.href.includes("#") ? "anchor" : "footer"} data-analytics-target={footerTargets[link.href]} data-analytics-section-id="footer" data-analytics-placement="footer">{link.label}</Link></li>)}{column.title === "Legal" ? <li><ManageCookies /></li> : null}</ul></nav>)}
           </div>
         </div>
-        <div className="scenic-footer__message"><span>Makers of Codevalanche.</span><p>People in charge<br />of AI agents.</p></div>
+        {plain ? null : <div className="scenic-footer__message"><span>Makers of Codevalanche.</span><p>People in charge<br />of AI agents.</p></div>}
         <div className="scenic-footer__base"><span>© 2026 Radovar.</span>{" "}<span>Codevalanche is a product by Radovar.</span>{" "}<div className="scenic-footer__utilities"><Link href="#top" data-analytics-action="anchor" data-analytics-target="current" data-analytics-placement="footer">Back to top</Link><ThemeSwitch /></div></div>
       </div>
     </footer>

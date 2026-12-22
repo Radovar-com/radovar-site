@@ -37,7 +37,7 @@ export function ProductExplorer() {
           <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="product_panel" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
         </div>
       </div>
-      <AppShot key={view.image} className="explorer-shot" src={`/media/codevalanche/${view.image}`} mobileSrc={`/media/codevalanche/${view.detail[0]}`} mobileSize={[view.detail[1], view.detail[2]]} alt={view.alt} caption="Codevalanche on Windows, with a sample project." />
+      <AppShot key={view.image} className="explorer-shot" src={`/media/codevalanche/${view.image}`} mobileSrc={`/media/codevalanche/${view.detail[0]}`} mobileSize={[view.detail[1], view.detail[2]]} alt={view.alt} caption="Codevalanche with a sample project." />
     </div>
   );
 }

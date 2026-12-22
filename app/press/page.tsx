@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createPageMetadata } from "../_lib/site-metadata";
+import { CODEVALANCHE, createPageMetadata } from "../_lib/site-metadata";
 import { PageSchema } from "../_components/PageSchema";
 import { SiteHeader } from "../_components/SiteHeader";
 import { SiteFooter } from "../_components/SiteFooter";
@@ -69,8 +69,8 @@ export default function PressPage() {
               <dl>
                 <div><dt>Company</dt><dd>Radovar, a software company building tools for working with AI agents.</dd></div>
                 <div><dt>Mission</dt><dd>Make work with AI agents something people can understand, check and trust.</dd></div>
-                <div><dt>Product</dt><dd>Codevalanche, a desktop app for coding with AI agents.</dd></div>
-                <div><dt>Status</dt><dd>Codevalanche is available for Windows from codevalanche.com. Version 1.0.1 was published on 20 October 2026; the current version, 1.1.75, on 25 November 2026.</dd></div>
+                <div><dt>Product</dt><dd>Codevalanche, an open-source desktop app for coding with AI agents.</dd></div>
+                <div><dt>Status</dt><dd>Codevalanche is available for {CODEVALANCHE.platforms} from codevalanche.com. Version 1.0.1 was published on 20 October 2026; the current version, {CODEVALANCHE.version}, on {CODEVALANCHE.published}.</dd></div>
               </dl>
               <dl>
                 <div><dt>What Codevalanche does</dt><dd>It works with projects on the user’s machine, connects supported coding agents and accounts such as Claude Code, Codex and local models, keeps each task’s conversation together and shows changed files and diffs before they are committed.</dd></div>
