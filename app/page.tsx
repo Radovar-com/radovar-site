@@ -3,8 +3,9 @@ import Image from "next/image";
 import { SiteHeader } from "./_components/SiteHeader";
 import { SiteFooter } from "./_components/SiteFooter";
 import { PageSchema } from "./_components/PageSchema";
-import { SITE_DESCRIPTION } from "./_lib/site-metadata";
+import { CODEVALANCHE, SITE_DESCRIPTION } from "./_lib/site-metadata";
 import { AppShot, Terrain } from "./_components/AppShot";
+import { LandscapeScene } from "./_components/LandscapeScene";
 import { Flight } from "./_components/Motion";
 import { ProductExplorer } from "./_components/ProductExplorer";
 import { Spot, type SpotName } from "./_components/Spot";
@@ -25,24 +26,37 @@ export default function HomePage() {
       <SiteHeader />
       <main id="top" className="company-home site-page">
         <section className="introduction" aria-labelledby="intro-title" data-analytics-section="intro">
-          <Flight lane="hero" />
+          <LandscapeScene variant="hero" priority />
           <div className="shell introduction__content">
             <h1 id="intro-title"><span>Radovar keeps people</span> <em>in charge of AI agents.</em></h1>
             <div className="intro-row">
-              <p className="intro-lead">Radovar is a software company. We build the tools around AI agents, so the person responsible for the work can see what an agent did and decide what to keep. Our first product, Codevalanche, is a Windows desktop app where Claude Code, Codex or a local model works in your own repository, and nothing stays until you have checked it.</p>
+              <p className="intro-lead">We build software for working with AI agents: you see what they did, and you decide what stays. Our first product is Codevalanche, an open-source desktop app for {CODEVALANCHE.platforms}.</p>
               <div className="intro-actions">
-                <Link className="intro-link action-link action-link--primary" href="#company" data-analytics-action="anchor" data-analytics-target="home" data-analytics-placement="intro">Our mission</Link>
-                <Link className="intro-company-link action-link" href="#codevalanche" data-analytics-action="anchor" data-analytics-target="home" data-analytics-placement="intro">What we build</Link>
+                <a className="action-link action-link--primary" href={CODEVALANCHE.product} data-analytics-action="product" data-analytics-placement="intro" data-analytics-section-id="intro">Get Codevalanche</a>
+                <a className="action-link" href={CODEVALANCHE.source} rel="noopener">Read the code</a>
               </div>
             </div>
-            <div className="intro-story">
-              <Terrain />
-              <ol aria-label="Why Radovar exists">
-                <li><span className="intro-story__step">01 · The question</span><p className="intro-story__title">Who is in charge of the result?</p><p>Agents can already do real work in a codebase. When they do, someone still has to answer for what changed.</p></li>
-                <li><span className="intro-story__step">02 · Our answer</span><p className="intro-story__title">The person, every time.</p><p>Software where you choose the agent, follow every step it takes and keep only the changes you have checked.</p></li>
-                <li><span className="intro-story__step">03 · Our first product</span><p className="intro-story__title">Codevalanche.</p><p>A Windows desktop app for coding with AI agents. Early-access builds shipped in June and July 2026; version 1.0.1 was published on 20 October 2026, and the current version is 1.1.75, published on 25 November 2026.</p></li>
-              </ol>
-            </div>
+            <AppShot
+              className="intro-shot"
+              src="/media/codevalanche/task-review-light.webp"
+              darkSrc="/media/codevalanche/task-review-dark.webp"
+              mobileSrc="/media/codevalanche/task-review-detail-light.webp"
+              mobileDarkSrc="/media/codevalanche/task-review-detail-dark.webp"
+              mobileSize={[1200, 1068]}
+              alt="Codevalanche with a sample project: the conversation with the agent and the changes it made, ready for review."
+              priority
+            />
+          </div>
+        </section>
+
+        <section className="shell band band--tight" aria-label="Why Radovar exists">
+          <div className="intro-story">
+            <Terrain />
+            <ol>
+              <li><span className="intro-story__step">01 · The question</span><h2 className="intro-story__title">Who is in charge of the result?</h2><p>Agents can already do real work in a codebase. When they do, someone still has to answer for what changed.</p></li>
+              <li><span className="intro-story__step">02 · Our answer</span><h2 className="intro-story__title">The person, every time.</h2><p>Software where you choose the agent, follow the steps it takes and review the changes before you decide what to keep.</p></li>
+              <li><span className="intro-story__step">03 · Our first product</span><h2 className="intro-story__title">Codevalanche.</h2><p>An open-source desktop app for coding with AI agents, on {CODEVALANCHE.platforms}. The current version is {CODEVALANCHE.version}, published on {CODEVALANCHE.published}.</p></li>
+            </ol>
           </div>
         </section>
 
@@ -67,11 +81,11 @@ export default function HomePage() {
             <div>
               <p className="kicker">What we build</p>
               <h2 id="product-title"><Image src={`${base}/codevalanche-mark.svg`} alt="" width={1156} height={695} />Codevalanche</h2>
-              <p className="feature__lead">Our first product is a desktop app for coding with AI agents. Your projects, the agents you choose and the review of every change, together in one window.</p>
+              <p className="feature__lead">Our first product is an open-source desktop app for coding with AI agents. Your projects, the agents you choose and the review of every change, together in one window.</p>
               <ul className="feature__points">
                 <li>Cloud agents such as Claude Code and Codex, with your own accounts.</li>
                 <li>Supported local models that run on your own hardware.</li>
-                <li>Every change visible and checked before you keep it.</li>
+                <li>Every changed file listed line by line, ready for your review.</li>
               </ul>
               <div className="feature__actions">
                 <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="product_panel" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
@@ -85,7 +99,7 @@ export default function HomePage() {
               width={1400}
               height={1256}
               alt="Codevalanche asks for approval before the agent runs a terminal command, with Allow once and Deny buttons."
-              caption="Before an agent runs a command, Codevalanche asks you."
+              caption="You choose when an agent has to ask before it runs a command."
             />
           </div>
           <div className="how-heading">
@@ -117,7 +131,7 @@ export default function HomePage() {
           <div className="closing home-closing flight-host">
             <Flight tone="light" />
             <div>
-              <h2>Codevalanche is available for Windows.</h2>
+              <h2>Codevalanche is available for {CODEVALANCHE.platforms}.</h2>
               <p>Download it from codevalanche.com, which also shows what it does and which agents it supports.</p>
             </div>
             <div className="closing__actions">
@@ -128,7 +142,7 @@ export default function HomePage() {
         </section>
       </main>
       <PageSchema title="Radovar" path="/" description={SITE_DESCRIPTION} />
-      <SiteFooter />
+      <SiteFooter plain />
     </>
   );
 }

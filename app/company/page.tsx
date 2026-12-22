@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createPageMetadata } from "../_lib/site-metadata";
+import { CODEVALANCHE, createPageMetadata } from "../_lib/site-metadata";
 import { PageSchema } from "../_components/PageSchema";
 import { SiteHeader } from "../_components/SiteHeader";
 import { SiteFooter } from "../_components/SiteFooter";
@@ -102,11 +102,12 @@ export default function CompanyPage() {
               </div>
               <p>We publish what we ship and keep the record, including the build we pulled.</p>
             </div>
-            <ol className="timeline timeline--four">
+            <ol className="timeline timeline--five">
               <li><time dateTime="2026-06">June 2026</time><h3>Early access on Windows.</h3><p>Codevalanche is published as Windows installers with an update feed that installed copies can check for new builds. The installer does not yet carry a Windows code-signing certificate, so Windows may show a SmartScreen warning; current versions verify updates through a signed update feed before installing them.</p></li>
               <li><time dateTime="2026-07">July 2026</time><h3>Twenty builds in just over two weeks.</h3><p>Between 17 June and 2 July we publish twenty early-access builds. One, version 0.1.24, is pulled after a problem is found, and the <Link href="/changelog/" data-analytics-action="anchor" data-analytics-target="changelog_archive" data-analytics-placement="inline">release history</Link> still lists it.</p></li>
               <li><time dateTime="2026-09">September 2026</time><h3>A first research experiment.</h3><p>From 2 September to 2 October we test whether coupled oscillators can act as memory for AI models, against standard neural networks, and <Link href="/research/wave-ai/" data-analytics-action="anchor" data-analytics-placement="inline">publish the full results</Link>, including what did not work.</p></li>
-              <li><time dateTime="2026-10-20">October 2026</time><h3>Public downloads for Windows.</h3><p>radovar.com relaunches as the home of the company, and on 20 October we publish Codevalanche 1.0.1 for everyone on codevalanche.com. The current version is 1.1.75, published on 25 November 2026. It works with cloud agents such as Claude Code and Codex and with supported local models.</p></li>
+              <li><time dateTime="2026-10-20">October 2026</time><h3>Public downloads for Windows.</h3><p>radovar.com relaunches as the home of the company, and on 20 October we publish Codevalanche 1.0.1 for everyone on codevalanche.com. It works with cloud agents such as Claude Code and Codex and with supported local models.</p></li>
+              <li><time dateTime="2026-12">December 2026</time><h3>Linux, and open source.</h3><p>Codevalanche arrives on Linux on 19 December, and on 20 December its code becomes <Link href="/press/codevalanche-open-source/">public on GitHub</Link>. The current version is {CODEVALANCHE.version}, published on {CODEVALANCHE.published}.</p></li>
             </ol>
           </div>
         </section>

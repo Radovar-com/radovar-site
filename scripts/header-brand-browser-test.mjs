@@ -88,7 +88,7 @@ try {
   const header = page.locator('header.nav');
   geometry.desktopHeaderHeight = (await header.boundingBox()).height;
   check(await header.evaluate(element => getComputedStyle(element).position) === 'sticky', 'Header remains available during document scrolling');
-  const cta = page.locator('.introduction').getByRole('link', { name: 'Our mission', exact: true });
+  const cta = page.locator('.introduction').getByRole('link', { name: 'Get Codevalanche', exact: true });
   const ctaRect = await cta.boundingBox();
   geometry.desktopHeroCta = ctaRect;
   check(ctaRect && ctaRect.y >= geometry.desktopHeaderHeight && ctaRect.y + ctaRect.height <= 720 && ctaRect.x >= 0 && ctaRect.x + ctaRect.width <= 1280, 'Full primary hero action is above the fold at 1280 by 720 after fonts load');
@@ -134,14 +134,14 @@ try {
   const iconMatrices = [...icon.toString().matchAll(/<path\b[^>]*\btransform="([^"]+)"/g)].map(match => match[1].replace(/\s/g, ''));
   check(signature.matrices[1].replace(/\s/g, '') === iconMatrices[0] && samePath(signature.arcPath, iconPaths[0]), 'Header endpoint and favicon share the exact same R and refined arc geometry');
 
-  await page.locator('.introduction').getByRole('link', { name: 'Our mission', exact: true }).click();
+  await page.evaluate(() => { location.hash = 'company'; });
   await page.waitForURL('**/#company');
   await anchorArrived(page, 'company');
   await compact(page, true);
   await pinned(page, 'After Company anchor navigation');
   check(await page.locator('#company').evaluate(element => element.getBoundingClientRect().bottom > 80 && element.getBoundingClientRect().top < window.innerHeight), 'Mission anchor reaches its intended visible section');
   await page.screenshot({ path: path.join(output, 'desktop-company-header.png') });
-  await page.locator('.introduction').getByRole('link', { name: 'What we build', exact: true }).click();
+  await page.evaluate(() => { location.hash = 'codevalanche'; });
   await page.waitForURL('**/#codevalanche');
   await anchorArrived(page, 'codevalanche');
   await compact(page, true);

@@ -29,7 +29,6 @@
 .landscape-scene__mist--distant { inset:44% -16% 17%; opacity:.3; animation-duration:57s; animation-delay:-18s; }
 .landscape-scene[data-playing="true"] .landscape-scene__mist { animation-play-state:running; }
 .landscape-scene__veil { position:absolute; inset:0; pointer-events:none; }
-.landscape-scene--hero .landscape-scene__veil { background:linear-gradient(to bottom,var(--paper) 0%,color-mix(in srgb,var(--paper) 96%,transparent) 27%,color-mix(in srgb,var(--paper) 40%,transparent) 51%,transparent 64%,rgba(17,41,32,.18) 83%,rgba(17,41,32,.68) 100%); }
 .scenic-footer.footer { position:relative; isolation:isolate; overflow:hidden; clip-path:inset(0); /* mobile Safari can let animated layers escape overflow:hidden and extend the scroll */ padding:0; border:0; background:var(--paper); }
 .scenic-footer__content { position:relative; z-index:1; max-width:1440px; min-height:810px; padding-top:65px; padding-bottom:23px; display:flex; flex-direction:column; pointer-events:none; }
 .scenic-footer__content a { pointer-events:auto; }
@@ -49,19 +48,19 @@
 .scenic-footer__base a { min-height:30px; display:flex; align-items:end; }
 .scenic-footer__utilities { display:flex; align-items:center; gap:15px; }
 .scenic-footer__utilities a { align-items:center; min-height:44px; }
+/* Home opens with the artwork, so its footer stays plain. */
+.scenic-footer--plain .scenic-footer__content { min-height:0; }
+.scenic-footer--plain .scenic-footer__base { color:var(--ink-soft); border-top:1px solid var(--line); margin-top:56px; padding-top:18px; font-size:12px; align-items:center; }
 .landscape-scene--footer .landscape-scene__veil { background:linear-gradient(to bottom,var(--paper) 0%,color-mix(in srgb,var(--paper) 92%,transparent) 16%,color-mix(in srgb,var(--paper) 38%,transparent) 43%,transparent 68%,rgba(17,41,32,.7) 100%); }
 :root[data-theme="dark"] .landscape-scene__art { filter:brightness(.55) saturate(.7); }
 :root[data-theme="dark"] .scenic-footer__message { color:#f1f0e9; text-shadow:0 2px 16px #12261c70; }
-:root[data-theme="dark"] .landscape-scene--hero .landscape-scene__veil, :root[data-theme="dark"] .landscape-scene--footer .landscape-scene__veil { background:linear-gradient(to bottom,var(--paper) 0%,color-mix(in srgb,var(--paper) 97%,transparent) 28%,color-mix(in srgb,var(--paper) 65%,transparent) 52%,rgba(14,27,20,.16) 76%,rgba(14,27,20,.75) 100%); }
+:root[data-theme="dark"] .landscape-scene--footer .landscape-scene__veil { background:linear-gradient(to bottom,var(--paper) 0%,color-mix(in srgb,var(--paper) 97%,transparent) 28%,color-mix(in srgb,var(--paper) 65%,transparent) 52%,rgba(14,27,20,.16) 76%,rgba(14,27,20,.75) 100%); }
 @media(prefers-color-scheme:dark) { :root:not([data-theme]) .landscape-scene__art { filter:brightness(.55) saturate(.7); } :root:not([data-theme]) .scenic-footer__message { color:#f1f0e9; } }
 /* Matching endpoints and eased turning points create a continuous loop. */
 @keyframes landscape-drift { 0%,100% { transform:scale(1.01) translate3d(-.3%,0,0); } 50% { transform:scale(1.045) translate3d(.3%,-.3%,0); } }
 @keyframes landscape-mist { 0%,100% { transform:translate3d(-7%,4%,0) scale(1.04); } 50% { transform:translate3d(7%,-5%,0) scale(1.08); } }
 @media(max-width:860px) { .nav { height:74px; } .nav .radovar-logo { width:120px; } .nav__panel { top:73px; } }
 @media(max-width:760px) {
- .landscape-scene--hero .landscape-scene__art { top:190px; inset-inline:-40%; }
- .landscape-scene--hero .landscape-scene__art img { object-position:center center; }
- .landscape-scene--hero .landscape-scene__veil { background:linear-gradient(to bottom,var(--paper) 0%,var(--paper) 33%,color-mix(in srgb,var(--paper) 85%,transparent) 49%,transparent 71%,rgba(17,41,32,.7) 100%); }
  .scenic-footer__content { min-height:780px; padding-top:45px; padding-bottom:20px; }
  .scenic-footer__top { grid-template-columns:1fr; gap:38px; }
  .scenic-footer .footer__brand .radovar-logo { width:142px; }

@@ -27,7 +27,6 @@ export function MotionObserver() {
     const elements: HTMLElement[] = [];
     document.querySelectorAll<HTMLElement>(loopTargets).forEach((element) => { element.dataset.motion = "loop"; });
     document.querySelectorAll<HTMLElement>(revealTargets).forEach((element) => {
-      if (element.closest(".introduction") && !element.closest(".intro-story")) return;
       if (!element.dataset.motion) element.dataset.motion = "reveal";
       const siblings = element.parentElement ? [...element.parentElement.children].filter((child) => child.matches(revealTargets)) : [];
       element.style.setProperty("--motion-i", String(Math.min(Math.max(siblings.indexOf(element), 0), 5)));
@@ -68,9 +67,9 @@ const flock = [
 ];
 
 /* A few birds from the footer landscape crossing the empty side of a section once, the first time it comes into view. */
-export function Flight({ tone = "ink", lane = "side" }: { tone?: "ink" | "light"; lane?: "side" | "hero" }) {
+export function Flight({ tone = "ink" }: { tone?: "ink" | "light" }) {
   return (
-    <div className={`flight flight--${tone} flight--${lane}`} data-motion="flight" aria-hidden="true">
+    <div className={`flight flight--${tone}`} data-motion="flight" aria-hidden="true">
       {flock.map((bird, index) => (
         <svg key={index} className="flight__bird" viewBox="0 0 24 16" focusable="false" style={{ "--y": bird.y, "--size": bird.size, "--duration": `${bird.duration}s`, "--delay": `${bird.delay}s`, "--wing": `${bird.wing}s`, "--flaps": Math.round(bird.duration / bird.wing) } as CSSProperties}>
           <path className="flight__wing flight__wing--left" d="M3 6 Q8 3 12 8" />

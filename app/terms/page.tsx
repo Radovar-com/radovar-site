@@ -18,7 +18,7 @@ export default function TermsPage() {
       kicker="Terms"
       title="Website and product terms."
       intro="These terms cover this website and the use of Codevalanche. They explain acceptable use, how the product is provided and how to contact Radovar."
-      updated="14 November 2026"
+      updated="22 December 2026"
     >
       <PageSchema {...page} />
       <h2>Who you are agreeing with</h2>
@@ -77,8 +77,8 @@ export default function TermsPage() {
 
       <h2>This website</h2>
       <p>
-        Optional website analytics requires a separate choice and is not enabled for this
-        release. Declining or withdrawing does not prevent access to the website, product
+        Optional website analytics requires a separate choice. Declining or withdrawing
+        does not prevent access to the website, product
         information, account, or downloads. Manage cookies in the footer opens your
         preferences. <Link href="/privacy/">The Privacy page</Link> explains storage and
         the separate signed-in account activity choice.

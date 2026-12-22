@@ -30,6 +30,9 @@ try {
       return style.boxShadow === 'none' && ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth'].every(key => parseFloat(style[key]) === 0);
     }), 'Mission section has no enclosing border or inset shadow');
     await page.screenshot({ path: path.join(output, `mission-${width}-${colorScheme}.png`) });
+    // The landscape closes the inner pages; the home page opens with it instead.
+    await page.goto(`${origin}/company/`);
+    await page.evaluate(() => document.fonts.ready);
     const art = page.locator('footer .landscape-scene__art');
     await page.evaluate(() => window.scrollTo(0, document.querySelector('footer').offsetTop + (innerWidth < 761 ? 210 : -120)));
     await page.waitForFunction(() => [...document.querySelectorAll('footer img')].every(image => image.complete && image.naturalWidth > 0));

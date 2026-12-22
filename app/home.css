@@ -2,18 +2,38 @@
 .company-home .shell { max-width:1440px; }
 .section-label { font-size:12px; line-height:1.5; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
 
-/* Introduction: who Radovar is, then the short story that leads to Codevalanche. */
-.introduction { position:relative; }
-.introduction__content { position:relative; padding-top:clamp(44px,5.6vw,96px); padding-bottom:clamp(40px,5vw,72px); }
-.introduction__content a { pointer-events:auto; }
-.introduction h1 { max-width:13em; font-family:var(--font-serif),Georgia,serif; font-size:clamp(48px,calc(5vw + 20px),104px); font-weight:400; line-height:.98; letter-spacing:-.045em; text-wrap:balance; }
+/* Introduction: the Radovar landscape, who we are and the app itself. */
+.introduction { position:relative; isolation:isolate; overflow:hidden; background:var(--hero-sky); --hero-sky:#f6efe3; }
+.introduction__content { position:relative; z-index:1; display:flex; flex-direction:column; min-height:clamp(760px,calc(100svh - 78px),1020px); padding-top:clamp(36px,3.4vw,60px); padding-bottom:clamp(28px,3.4vw,56px); }
+.introduction h1 { font-family:var(--font-serif),Georgia,serif; font-size:clamp(42px,calc(4.6vw + 14px),92px); font-weight:400; line-height:.98; letter-spacing:-.045em; text-wrap:balance; }
 .introduction h1 span, .introduction h1 em { display:block; }
 .introduction h1 em { color:var(--accent); font-weight:400; padding-bottom:.06em; }
-.intro-row { display:flex; flex-direction:column; align-items:flex-start; gap:28px; margin-top:clamp(28px,3.2vw,44px); }
-.intro-lead { max-width:46ch; font-size:clamp(18px,1.45vw,21px); line-height:1.55; color:var(--ink-soft); letter-spacing:-.01em; }
+.intro-row { display:flex; flex-direction:column; align-items:flex-start; gap:22px; margin-top:clamp(18px,1.9vw,28px); }
+.intro-lead { max-width:62ch; font-size:clamp(17px,1.4vw,20px); line-height:1.55; color:var(--ink); letter-spacing:-.01em; text-wrap:pretty; }
 .intro-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
-.intro-link, .intro-company-link { min-height:48px; padding-inline:22px; }
-.intro-story { --story-bg:#d6e2e4; position:relative; isolation:isolate; overflow:hidden; margin-top:clamp(48px,5.6vw,92px); border-radius:22px; background:var(--story-bg); }
+.intro-actions .action-link { min-height:48px; padding-inline:22px; }
+.intro-actions .action-link:not(.action-link--primary) { background:var(--paper-raised); }
+/* The artwork keeps its proportions and starts below the text, so the sky stays clear behind it. */
+.landscape-scene--hero .landscape-scene__art { inset:auto 0 auto; top:clamp(130px,11vw,190px); aspect-ratio:1672 / 941; min-height:100%; -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%); mask-image:linear-gradient(to bottom,transparent 0%,#000 22%); }
+.landscape-scene--hero .landscape-scene__art img { object-position:center top; }
+.landscape-scene--hero .landscape-scene__mist { inset:70% -12% -14%; opacity:.4; }
+.landscape-scene--hero .landscape-scene__mist--distant { inset:58% -16% 12%; opacity:.2; }
+:root[data-theme="dark"] .introduction { --hero-sky:#121b17; }
+/* At night the pale paper multiplies into pine green instead of turning grey. */
+:root[data-theme="dark"] .landscape-scene--hero .landscape-scene__art { filter:none; background:linear-gradient(to bottom,#1c2e27,#55796a); }
+:root[data-theme="dark"] .landscape-scene--hero .landscape-scene__art img { mix-blend-mode:multiply; }
+:root[data-theme="dark"] .landscape-scene--hero .landscape-scene__mist { opacity:.14; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme]) .introduction { --hero-sky:#121b17; } }
+
+.intro-shot { align-self:flex-end; margin-top:auto; width:min(790px,60%); }
+@media (max-width:760px) {
+  .introduction__content { min-height:0; padding-top:26px; padding-bottom:22px; }
+  .intro-shot { width:100%; margin-top:150px; }
+  .landscape-scene--hero .landscape-scene__art { top:auto; bottom:0; inset-inline:-132% -28%; min-height:0; }
+}
+
+/* The short story that leads to Codevalanche. */
+.intro-story { --story-bg:#d6e2e4; position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:var(--story-bg); }
 .intro-story .app-shot__terrain { z-index:0; opacity:.22; }
 .intro-story ol { position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; list-style:none; }
 .intro-story li { display:flex; flex-direction:column; gap:12px; padding:clamp(26px,3vw,44px) clamp(26px,3vw,44px) clamp(30px,3.4vw,52px); }

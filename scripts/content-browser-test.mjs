@@ -32,14 +32,14 @@ try {
     await ready(page, '/');
     check(await page.locator('.intro-kicker').count() === 0 && !(await page.locator('.introduction').innerText()).includes('Software by Radovar'), `${width}/${colorScheme}: rejected hero label removed`);
     const intro = page.locator('.introduction');
-    check(await intro.locator('.app-shot, img[src*="media/"]').count() === 0 && await intro.locator('a[href*="codevalanche"]:not([href="#codevalanche"])').count() === 0 && await intro.locator('.intro-story li').count() === 3 && (await intro.locator('h1').innerText()).includes('Radovar'), `${width}/${colorScheme}: hero tells the Radovar story, with no product invitation or screenshot`);
+    check(await intro.locator('.intro-shot').count() === 1 && await intro.locator('.intro-shot img').first().evaluate(image => image.alt.includes('sample project')) && (await intro.locator('h1').innerText()).includes('Radovar'), `${width}/${colorScheme}: hero names Radovar and shows the app`);
     await page.locator('#codevalanche .feature .app-shot').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('#codevalanche .feature .app-shot__img')].some(image => image.offsetParent && image.complete && image.naturalWidth > 0));
     const productShot = await page.locator('#codevalanche .feature .app-shot__img').evaluateAll(images => images.filter(image => image.offsetParent).map(image => ({ src: image.currentSrc, alt: image.alt })));
     check(productShot.length === 1 && productShot[0].alt.includes('Codevalanche') && (colorScheme === 'dark' ? productShot[0].src.includes('approval-detail-dark') : productShot[0].src.includes('approval-detail') && !productShot[0].src.includes('-dark')) && (await page.locator('#codevalanche .feature figcaption').innerText()).length > 0, `${width}/${colorScheme}: product section shows a real Codevalanche screenshot in the current theme`);
     check(await page.locator('#codevalanche .feature').count() === 1 && await page.locator('#company .statement').count() === 1 && await page.locator('[data-analytics-section="resources"] .cards--four .card').count() === 4, `${width}/${colorScheme}: product feature, mission and latest links available`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}/${colorScheme}: homepage fits viewport`);
-    await page.screenshot({ path: path.join(output, `hero-${width}-${colorScheme}.png`) });
+    await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(output, `hero-${width}-${colorScheme}.png`) });
     if (width === 1440 && colorScheme === 'light') await page.screenshot({ path: path.join(output, 'home-full.png'), fullPage: true });
     }
 
@@ -83,9 +83,9 @@ try {
     const fit = await page.evaluate(() => {
       const intro = document.querySelector('.introduction'), h1 = intro.querySelector('h1'), box = h1.getBoundingClientRect();
       const lines = [...h1.children].map(part => { const range = document.createRange(); range.selectNodeContents(part); return range.getBoundingClientRect(); });
-      const below = [...intro.querySelectorAll('.intro-lead, .intro-actions a, .intro-story')].map(element => element.getBoundingClientRect());
+      const below = [...intro.querySelectorAll('.intro-lead, .intro-actions a, .intro-shot')].map(element => element.getBoundingClientRect());
       return lines.every(line => line.left >= box.left - 1 && line.right <= box.right + 1) && below.every(rect => rect.top >= box.bottom - 1)
-        && [...intro.querySelectorAll('.intro-story li')].every(item => item.scrollWidth <= item.clientWidth + 1);
+        && [...document.querySelectorAll('.intro-story li')].every(item => item.scrollWidth <= item.clientWidth + 1);
     });
     check(fit, `${width}: hero heading stays inside its box and never covers the text, buttons or story`);
     await ctx.close();
@@ -111,7 +111,7 @@ try {
     await motionPage.evaluate(async () => { for (let y = 0; y <= document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(resolve => setTimeout(resolve, 60)); } });
     await motionPage.waitForTimeout(2500);
     check(await motionPage.evaluate(() => document.querySelectorAll('[data-motion="reveal"]:not([data-inview])').length === 0 && [...document.querySelectorAll('[data-motion="reveal"]')].every(element => getComputedStyle(element).opacity === '1')), 'Every section that rises into view ends fully visible after scrolling');
-    check(await motionPage.evaluate(() => document.querySelectorAll('[data-motion="flight"][data-inview]').length === 3 && !document.getAnimations().some(animation => animation.playState === 'running' && animation.animationName === 'motion-terrain')), 'Birds cross each section once and the contour drift pauses off screen');
+    check(await motionPage.evaluate(() => document.querySelectorAll('[data-motion="flight"][data-inview]').length === 2 && !document.getAnimations().some(animation => animation.playState === 'running' && animation.animationName === 'motion-terrain')), 'Birds cross each section once and the contour drift pauses off screen');
     await moving.close();
   }
   check(errors.length === 0, `No client exceptions: ${errors.join('; ')}`);
