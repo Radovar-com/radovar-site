@@ -4,9 +4,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./landscape.css";
-import { AnalyticsProvider } from "./_components/AnalyticsProvider";
 import { PageCounter } from "./_components/PageCounter";
-import { HOME_TITLE, SITE_URL as SITE, SITE_DESCRIPTION as description, SOCIAL_IMAGE } from "./_lib/site-metadata";
+import { CODEVALANCHE, HOME_TITLE, SITE_URL as SITE, SITE_DESCRIPTION as description, SOCIAL_IMAGE } from "./_lib/site-metadata";
 
 /* Only the weights the page actually renders. Display uses 300 (h1/h2) and
    400 (h3/wordmark); body uses 400 and 500 (nav, buttons). */
@@ -99,8 +98,8 @@ const jsonLd = {
         height: 230,
       },
       contactPoint: [
-        { "@type": "ContactPoint", contactType: "customer support", email: "info@radovar.com", availableLanguage: ["en", "ro"] },
-        { "@type": "ContactPoint", contactType: "press", email: "press@radovar.com", availableLanguage: ["en", "ro"] },
+        { "@type": "ContactPoint", contactType: "customer support", email: "info@radovar.com", availableLanguage: ["en"] },
+        { "@type": "ContactPoint", contactType: "press", email: "press@radovar.com", availableLanguage: ["en"] },
         { "@type": "ContactPoint", contactType: "security", email: "security@radovar.com", availableLanguage: ["en"] },
       ],
       brand: { "@id": `${SITE}/#codevalanche` },
@@ -112,7 +111,8 @@ const jsonLd = {
       url: "https://codevalanche.com/",
       sameAs: [`${SITE}/codevalanche/`],
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "Windows",
+      operatingSystem: CODEVALANCHE.operatingSystem,
+      softwareVersion: CODEVALANCHE.version,
       description:
         "A desktop app for coding with AI agents: your local projects, cloud agents or supported local models, and a review of every change in one window.",
       publisher: { "@id": `${SITE}/#organization` },
@@ -147,7 +147,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </Link>
         {children}
-        <AnalyticsProvider />
         <PageCounter />
         <script
           type="application/ld+json"

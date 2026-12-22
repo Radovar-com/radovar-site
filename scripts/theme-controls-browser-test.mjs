@@ -23,12 +23,6 @@ async function ready(page, route = '/') {
   await page.goto(origin + route);
   await page.getByRole('button', { name: /Switch to (dark|light) theme/ }).waitFor();
   await page.waitForFunction(() => document.documentElement.dataset.theme);
-  await page.waitForFunction(() => window.RadovarAnalytics?.consentManager);
-  const decline = page.getByRole('button', { name: 'Decline', exact: true });
-  if (await decline.isVisible()) {
-    await decline.click();
-    await decline.waitFor({ state: 'hidden' });
-  }
 }
 async function expectTheme(page, theme) {
   await page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);

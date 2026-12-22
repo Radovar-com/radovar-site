@@ -12,7 +12,7 @@ const page = {
 
 export const metadata = createPageMetadata(page)
 
-const info = <a href="mailto:info@radovar.com" data-analytics-action="contact" data-analytics-contact="info" data-analytics-placement="inline">info@radovar.com</a>
+const info = <a href="mailto:info@radovar.com">info@radovar.com</a>
 
 export default function PrivacyPage() {
   return (
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       kicker="Privacy"
       title="How Radovar handles your information."
       intro="Who is responsible for your data, what this website stores, how long we keep your email, and what Codevalanche sends to the providers you choose."
-      updated="23 November 2026"
+      updated="22 December 2026"
     >
       <PageSchema {...page} />
       <h2>Who is responsible</h2>
@@ -32,9 +32,9 @@ export default function PrivacyPage() {
 
       <h2>What this website stores</h2>
       <p>
-        <strong>Our own website analytics is optional and starts only if you accept it.</strong>{" "}
+        <strong>This website does not track you and asks for no cookies.</strong>{" "}
         We do not use Google Analytics, advertising cookies, session replay or third-party
-        tracking scripts. Fonts, images and our analytics script are served from this site.
+        tracking scripts. Fonts and images are served from this site.
       </p>
       <ul>
         <li>
@@ -43,56 +43,36 @@ export default function PrivacyPage() {
           browser.
         </li>
         <li>
-          <strong>Your cookie choice.</strong> Manage cookies, in the footer, remembers your
-          answer in an essential first-party cookie for up to 180 days. Declining analytics
-          keeps optional measurement off and does not prevent you from using the website.
-        </li>
-        <li>
-          <strong>Optional measurement.</strong> After you accept, a random browser identifier
-          lasts up to 30 days. A visit ends after 30 minutes of inactivity and lasts at most
-          24 hours. We measure page and section views, scrolling, visible time and actions
-          such as opening the product link, and page performance where available. Events can include browser, device and language
-          categories, a referring domain and campaign labels. They do not include what you
-          type, page text, your email address or complete browsing URLs.
-        </li>
-        <li>
-          <strong>Anonymous page counts.</strong> Separately, and whatever you choose under
-          Manage cookies, we count how many times each page is opened. For each day we keep
-          only a number per page and per kind of source: opened directly, from another page
-          of this site, from a search engine, a social network, GitHub, an AI assistant or
-          another website. Nothing is stored in your browser, and the address you came from,
-          your IP address and your browser details are not kept. Supabase sees your IP
-          address while it handles the request, as with any server. If your browser sends
-          Global Privacy Control or Do Not Track, you are not counted. Legal basis:
-          legitimate interest (knowing whether people find the website).
+          <strong>Anonymous page counts.</strong> We count how many times each page is
+          opened. For each day we keep only a number per page and per kind of source: opened
+          directly, from another page of this site, from a search engine, a social network,
+          GitHub, an AI assistant or another website. Nothing is stored in your browser, and
+          the address you came from, your IP address and your browser details are not kept.
+          Supabase hosts these counts and sees your IP address while it handles the request,
+          as with any server. If your browser sends Global Privacy Control or Do Not Track,
+          you are not counted. Legal basis: legitimate interest (knowing whether people find
+          the website).
         </li>
       </ul>
       <p>
-        Supabase hosts our measurement service and database. Detailed measurements have a
-        90-day retention limit; statistics without browser or visit identifiers may be
-        retained for up to 13 months. Daily cleanup applies these limits, so removal follows
-        the next successful cleanup run. Consent records expire within 180 days and can
-        remain while retained measurements still refer to them.
-      </p>
-      <p>
-        You can review or withdraw your choice at any time through Manage cookies. Withdrawal
-        stops new optional observations; existing records follow the retention limits above.
-        A choice saved while measurement was unavailable may need to be confirmed again.
-        Website consent is separate from optional activity in a signed-in Codevalanche account.
+        Until 22 December 2026 this website also had optional analytics that started only if
+        you accepted it. It is switched off. The next time you open the site, the choice and
+        the random identifier it kept in your browser are removed. Measurements already
+        collected with your consent keep their limits: up to 90 days for detailed records and
+        up to 13 months for statistics without browser or visit identifiers. To withdraw your
+        consent for those records, or to ask about them, write to {info}.
       </p>
       <p>
         GitHub Pages hosts this website. Cloudflare is configured for DNS and, when
         enabled for website traffic, delivery and security. These services may process
-        IP addresses and request details separately from optional measurement, even if
-        you decline it. Supabase also processes request metadata when you contact the
-        measurement service. Provider logs have separate retention settings. Cloudflare RUM
-        and Google Analytics are disabled.
+        IP addresses and request details, and keep their own logs for periods they set.
+        Cloudflare RUM and Google Analytics are disabled.
       </p>
 
       <h2>When you write to us</h2>
       <p>
-        If you email {info}, <a href="mailto:press@radovar.com" data-analytics-action="contact" data-analytics-contact="press" data-analytics-placement="inline">press@radovar.com</a> or{" "}
-        <a href="mailto:security@radovar.com" data-analytics-action="contact" data-analytics-contact="security" data-analytics-placement="inline">security@radovar.com</a>, we
+        If you email {info}, <a href="mailto:press@radovar.com">press@radovar.com</a> or{" "}
+        <a href="mailto:security@radovar.com">security@radovar.com</a>, we
         use your address and message only to answer you and to keep a record of the
         conversation. We do not add you to a mailing list and we do not sell or pass on
         your address.
@@ -110,11 +90,15 @@ export default function PrivacyPage() {
           agreement (Article 6(1)(b)).
         </li>
         <li>
-          <strong>Theme and cookie choice:</strong> storage that is strictly necessary to
+          <strong>Theme choice:</strong> storage that is strictly necessary to
           give you the setting you asked for.
         </li>
         <li>
-          <strong>Optional website measurement:</strong> only your consent
+          <strong>Anonymous page counts:</strong> our legitimate interest in knowing whether people
+          find the website (Article 6(1)(f)).
+        </li>
+        <li>
+          <strong>Measurements collected before 22 December 2026:</strong> your consent
           (Article 6(1)(a)), which you can withdraw at any time.
         </li>
       </ul>
@@ -131,7 +115,7 @@ export default function PrivacyPage() {
         A local model can run inference on your machine, but connected tools and runtimes
         may still make network requests. Their configuration, permissions and data handling
         determine what is sent.{" "}
-        <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">The Security page</Link> sets out that boundary in more detail.
+        <Link href="/security/">The Security page</Link> sets out that boundary in more detail.
       </p>
 
       <h2>Your rights</h2>
@@ -147,6 +131,10 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Changes</h2>
+      <p>
+        22 December 2026: removed the optional website analytics and the cookie question.
+        Only the anonymous daily page counts remain.
+      </p>
       <p>
         23 November 2026: added anonymous daily page counts that need no cookie and no choice.
       </p>

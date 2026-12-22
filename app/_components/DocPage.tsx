@@ -32,7 +32,7 @@ export function DocPage({ kicker, title, intro, updated, children }: Props) {
     <>
       <SiteHeader />
       <main className="shell docWrap docPage" id="top">
-        <header className="docHead" data-analytics-section="intro">
+        <header className="docHead">
           <div className="docPage__heading">
             <p className="eyebrow">{kicker}</p>
             <h1>{title}</h1>
@@ -41,8 +41,8 @@ export function DocPage({ kicker, title, intro, updated, children }: Props) {
           </div>
         </header>
         <div className="docPage__layout">
-          {headings.length ? <nav className="docPage__contents" aria-label="On this page"><p>On this page</p><ol>{headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`} data-analytics-action="anchor" data-analytics-target="current" data-analytics-placement="resources">{heading.title}</a></li>)}</ol></nav> : null}
-          <article className="doc docPage__body" data-analytics-section="resources">{content}</article>
+          {headings.length ? <nav className="docPage__contents" aria-label="On this page"><p>On this page</p><ol>{headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ol></nav> : null}
+          <article className="doc docPage__body">{content}</article>
         </div>
       </main>
       <SiteFooter />

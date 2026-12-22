@@ -39,8 +39,7 @@ jobs:
           path: radovar
           persist-credentials: false
 
-      # Browser tests use the same reviewed SDK contract validator and pinned
-      # Playwright as Codevalanche. Keep this immutable and outside Radovar's TS tree.
+      # Browser tests use the same pinned Playwright as Codevalanche. Keep this immutable and outside Radovar's TS tree.
       - name: Check out shared browser-test contract
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -86,7 +85,7 @@ jobs:
         env:
           BASE_PATH: ${{ vars.BASE_PATH }}
 
-      - name: Verify browser CSP enforcement and optional analytics refusal
+      - name: Verify browser CSP enforcement and that the site asks for no analytics
         run: |
           node scripts/security-browser-test.mjs
           node scripts/analytics-browser-test.mjs

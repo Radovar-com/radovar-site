@@ -297,12 +297,12 @@ export default function WaveAiResearchPage() {
       </p>
       <p>
         Radovar is the software company behind{" "}
-        <Link href="/codevalanche/" data-analytics-action="anchor" data-analytics-target="codevalanche" data-analytics-placement="resources">Codevalanche</Link>, a desktop
+        <Link href="/codevalanche/">Codevalanche</Link>, a desktop
         app for coding with AI agents. This research is separate from the product and does not describe how Codevalanche works.
       </p>
       <p>
-        More research: <Link href="/research/" data-analytics-action="anchor" data-analytics-placement="resources">all articles</Link>. Questions about this work: <a href="mailto:info@radovar.com">info@radovar.com</a>. More from us on the{" "}
-        <Link href="/press/" data-analytics-action="anchor" data-analytics-target="press" data-analytics-placement="resources">Updates</Link> page.
+        More research: <Link href="/research/">all articles</Link>. Questions about this work: <a href="mailto:info@radovar.com">info@radovar.com</a>. More from us on the{" "}
+        <Link href="/press/">Updates</Link> page.
       </p>
     </DocPage>
   );

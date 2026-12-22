@@ -1,13 +1,14 @@
 // Cookieless daily page counts, shared with codevalanche.com (table
 // public.site_page_counts): one number per day, page, metric, coarse source and
-// language. Nothing identifying is sent or stored, so no consent is needed and
-// it works whatever the visitor chose under Manage cookies. Global Privacy
+// language. Nothing identifying is sent or stored, so no consent is needed. This
+// is the only measurement on the website. Global Privacy
 // Control, Do Not Track and automated browsers are not counted.
 
 // Public Supabase publishable key (same project as the collector); not a credential.
 export const pageCountsKey = "sb_publishable_p8gw6zszkBJZhZp6Zz6TIw_TJpO9as-";
-// Same origin as analyticsCollectorOrigin in config.ts, already allowed by the CSP connect-src.
-export const pageCountsUrl = "https://hvevaxsfeyiikjhcsafi.supabase.co/rest/v1/rpc/count_site_page";
+// The only outside origin the CSP connect-src allows (scripts/postbuild-security.mjs).
+export const collectorOrigin = "https://hvevaxsfeyiikjhcsafi.supabase.co";
+export const pageCountsUrl = `${collectorOrigin}/rest/v1/rpc/count_site_page`;
 
 const SEARCH = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|baidu\.com|ecosia\.org|search\.brave\.com|startpage\.com|qwant\.com)$/;
 const SOCIAL = /(^|\.)(x\.com|t\.co|twitter\.com|linkedin\.com|lnkd\.in|facebook\.com|instagram\.com|reddit\.com|news\.ycombinator\.com|youtube\.com|tiktok\.com|threads\.net|bsky\.app|mastodon\.social|discord\.com|t\.me|whatsapp\.com)$/;
@@ -29,7 +30,16 @@ export function referrerSource(referrer: string, origin: string): Source {
   return "other";
 }
 
-/** Known pages keep their analytics id; press and research articles get one from their path. */
+const pages: Record<string, string> = { "/": "home", "/docs": "docs", "/security": "security", "/privacy": "privacy", "/terms": "terms", "/press": "press", "/releases": "releases_archive", "/changelog": "changelog_archive", "/codevalanche": "codevalanche", "/company": "company", "/research": "research", "/research/wave-ai": "research_wave_ai" };
+
+/** Stable name of a known page, or "not_found". */
+export function knownPageId(pathname: string): string {
+  const base = process.env.BASE_PATH || "";
+  const path = base && (pathname === base || pathname.startsWith(base + "/")) ? pathname.slice(base.length) : pathname;
+  return pages[path.replace(/\/$/, "") || "/"] ?? "not_found";
+}
+
+/** Known pages keep their id; press and research articles get one from their path. */
 export function pageCountId(pathname: string, known: string): string {
   if (known !== "not_found") return known;
   const path = pathname.replace(/\/$/, "");
@@ -44,7 +54,7 @@ type Host = {
 
 /**
  * Counts one page view, and one visit when the page was reached from outside the
- * site. `known` is the analytics page id ("not_found" when unknown); `source` is
+ * site. `known` is the page id ("not_found" when unknown); `source` is
  * "internal" for in-app route changes.
  */
 export function countPage(pathname: string, known: string, source: Source, host: Host = window): string[] {

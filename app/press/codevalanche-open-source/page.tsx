@@ -21,6 +21,7 @@ const article = {
   headline: page.title,
   description: page.description,
   datePublished: "2026-12-20",
+  dateModified: "2026-12-22",
   inLanguage: "en",
   author: { "@id": `${SITE_URL}/#organization` },
   publisher: { "@id": `${SITE_URL}/#organization` },
@@ -34,7 +35,7 @@ export default function CodevalancheOpenSourcePage() {
       kicker="Company · 20 December 2026"
       title="Codevalanche is now open source"
       intro="Today we published the code of the Codevalanche desktop app on GitHub, under the Apache License 2.0. Anyone can now read how the app works, check what it does on their computer, build on it and help make it better."
-      updated="20 December 2026"
+      updated="22 December 2026"
     >
       <PageSchema {...page} parent={{ title: "Updates", path: "/press/" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, "\\u003c") }} />
@@ -67,7 +68,8 @@ export default function CodevalancheOpenSourcePage() {
       <h2 id="what">What is open</h2>
       <p>
         The whole desktop app: the interface you see, the engine that starts the agents and follows their work, the
-        updater, the tests and the build scripts. It is the same code we ship in the installers.
+        updater, the tests and the build scripts. The public code follows the versions we release. Right after a release
+        it can be one version behind, until we have copied the changes over.
       </p>
       <ul>
         <li><strong>The licence is Apache 2.0.</strong> You may use the code, change it and share it, also in your own products, as long as you keep the licence and the notices that come with it. The licence also includes a patent grant from everyone who contributes.</li>
@@ -78,7 +80,7 @@ export default function CodevalancheOpenSourcePage() {
       <h2 id="unchanged">What does not change</h2>
       <p>
         If you already use Codevalanche, you do not need to do anything. You keep downloading it from{" "}
-        <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">codevalanche.com</a>,
+        <a href="https://codevalanche.com">codevalanche.com</a>,
         and the app keeps updating itself. Your projects stay where they are on your computer. Your conversations, files
         and code go from your computer to the AI provider you picked, or stay on your computer if you use a local model.
         Opening the code does not open your data: what is public is how the app works, never what you do with it.
@@ -96,14 +98,14 @@ export default function CodevalancheOpenSourcePage() {
       </ul>
       <p>
         Security problems are the one exception: please do not report them in public. Write to{" "}
-        <a href="mailto:security@radovar.com" data-analytics-action="contact" data-analytics-contact="security" data-analytics-placement="inline">security@radovar.com</a>,
-        as described on our <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">security page</Link>.
+        <a href="mailto:security@radovar.com">security@radovar.com</a>,
+        as described on our <Link href="/security/">security page</Link>.
       </p>
 
       <h2 id="next">What comes next</h2>
       <p>
-        From now on Codevalanche is built in the open. New versions are made from the public code, and the changes in
-        each one can be followed on GitHub as well as in the changelog on codevalanche.com. We will keep doing what we
+        We are moving our daily work on Codevalanche into the public repository, so that new versions are made there, in the
+        open. Until that move is finished, the changelog on codevalanche.com is the place to follow what changed in each one. We will keep doing what we
         did before, shipping often and saying plainly what changed, only now with everyone able to look over our
         shoulder. We think that will make Codevalanche better, and we are looking forward to building it together.
       </p>
@@ -112,12 +114,12 @@ export default function CodevalancheOpenSourcePage() {
       <p>
         The code, the licence and the contribution guide are at{" "}
         <a href={REPO} rel="noopener">github.com/Radovar-com/Codevalanche</a>. The app itself is at{" "}
-        <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">codevalanche.com</a>.
+        <a href="https://codevalanche.com">codevalanche.com</a>.
       </p>
       <p>
         Radovar is the software company behind Codevalanche. Questions about this announcement:{" "}
-        <a href="mailto:press@radovar.com" data-analytics-action="contact" data-analytics-contact="press" data-analytics-placement="inline">press@radovar.com</a>. More from us on the{" "}
-        <Link href="/press/" data-analytics-action="anchor" data-analytics-target="press" data-analytics-placement="resources">Updates</Link> page.
+        <a href="mailto:press@radovar.com">press@radovar.com</a>. More from us on the{" "}
+        <Link href="/press/">Updates</Link> page.
       </p>
     </DocPage>
   );

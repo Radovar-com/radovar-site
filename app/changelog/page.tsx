@@ -1,4 +1,4 @@
-import { createPageMetadata } from "../_lib/site-metadata"
+import { CODEVALANCHE, createPageMetadata } from "../_lib/site-metadata"
 import { PageSchema } from "../_components/PageSchema"
 import { DocPage } from "../_components/DocPage"
 
@@ -33,9 +33,9 @@ export default function ChangelogPage() {
       <PageSchema {...page} />
       <div className="note">
         <p>
-          <strong>Current status.</strong> Codevalanche is available for Windows; the current version is
-          1.1.75, published on 25 November 2026. Visit{" "}
-          <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="resources">codevalanche.com</a> for
+          <strong>Current status.</strong> Codevalanche is available for {CODEVALANCHE.platforms}; the current version is
+          {CODEVALANCHE.version}, published on {CODEVALANCHE.published}. Visit{" "}
+          <a href="https://codevalanche.com">codevalanche.com</a> for
           current product and download information.
         </p>
       </div>

@@ -26,15 +26,15 @@ export default function SecurityPage() {
         <li>The app contains no third-party analytics or tracking code.</li>
         <li>
           Every address the app contacts, with when and why, is listed on{" "}
-          <a href="https://codevalanche.com/docs/privacy/network/" data-analytics-action="product" data-analytics-placement="inline">What Codevalanche connects to</a>.
+          <a href="https://codevalanche.com/docs/privacy/network/">What Codevalanche connects to</a>.
         </li>
         <li>
           Steps anyone can repeat to check this are on{" "}
-          <a href="https://codevalanche.com/docs/privacy/check/" data-analytics-action="product" data-analytics-placement="inline">Check it yourself</a>.
+          <a href="https://codevalanche.com/docs/privacy/check/">Check it yourself</a>.
         </li>
         <li>
           Policies: <Link href="/privacy/">Radovar privacy</Link> and the{" "}
-          <a href="https://codevalanche.com/privacy.html" data-analytics-action="product" data-analytics-placement="inline">Codevalanche privacy policy</a>.
+          <a href="https://codevalanche.com/privacy.html">Codevalanche privacy policy</a>.
         </li>
       </ul>
       <h2>Where your project lives</h2>
@@ -75,7 +75,7 @@ export default function SecurityPage() {
       <h2>Reporting a vulnerability</h2>
       <p>
         If you believe you have found a security issue in Codevalanche, write to{" "}
-        <a href="mailto:security@radovar.com" data-analytics-action="contact" data-analytics-contact="security" data-analytics-placement="inline">security@radovar.com</a> with the
+        <a href="mailto:security@radovar.com">security@radovar.com</a> with the
         affected version and enough detail to reproduce it. Please avoid
         including credentials or sensitive project data.
       </p>
@@ -84,7 +84,7 @@ export default function SecurityPage() {
         Radovar does not claim third-party
         security certification. For a deployment with specific security
         requirements, contact{" "}
-        <a href="mailto:info@radovar.com" data-analytics-action="contact" data-analytics-contact="info" data-analytics-placement="inline">info@radovar.com</a> to discuss the
+        <a href="mailto:info@radovar.com">info@radovar.com</a> to discuss the
         configuration you plan to use.
       </p>
     </DocPage>

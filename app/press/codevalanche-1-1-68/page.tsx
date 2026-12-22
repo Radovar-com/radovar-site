@@ -43,7 +43,7 @@ export default function Codevalanche1168Page() {
           models that answer inside conversations. A voice mode with a natural voice built into the app. One page for
           every AI account and key you use, with the limits of each plan. And an app that uses far less memory, opens
           faster and no longer needs Node installed. Codevalanche 1.1.68 is available now from{" "}
-          <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">codevalanche.com</a>.
+          <a href="https://codevalanche.com">codevalanche.com</a>.
         </p>
       </div>
 
@@ -125,21 +125,21 @@ export default function Codevalanche1168Page() {
       </p>
       <p>
         The app speaks 17 languages, and the full list of changes since 1.0.1 is on the{" "}
-        <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">Codevalanche website</a>.
-        Security details are on our <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">security page</Link>.
+        <a href="https://codevalanche.com">Codevalanche website</a>.
+        Security details are on our <Link href="/security/">security page</Link>.
       </p>
 
       <h2 id="availability">Availability</h2>
       <p>
         Codevalanche 1.1.68 is available today for Windows from{" "}
-        <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">codevalanche.com</a>.
+        <a href="https://codevalanche.com">codevalanche.com</a>.
         If you already use Codevalanche, the app offers the update. To use cloud agents you need your own account or key
         with the provider you choose; local models need no account.
       </p>
       <p>
         Radovar is the software company behind Codevalanche. Questions about this release:{" "}
-        <a href="mailto:press@radovar.com" data-analytics-action="contact" data-analytics-contact="press" data-analytics-placement="inline">press@radovar.com</a>. More from us on the{" "}
-        <Link href="/press/" data-analytics-action="anchor" data-analytics-target="press" data-analytics-placement="resources">Updates</Link> page.
+        <a href="mailto:press@radovar.com">press@radovar.com</a>. More from us on the{" "}
+        <Link href="/press/">Updates</Link> page.
       </p>
     </DocPage>
   );

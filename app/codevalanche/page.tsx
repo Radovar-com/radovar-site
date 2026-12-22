@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { createPageMetadata } from "../_lib/site-metadata";
+import { CODEVALANCHE, createPageMetadata } from "../_lib/site-metadata";
 import { PageSchema } from "../_components/PageSchema";
 import { SiteHeader } from "../_components/SiteHeader";
 import { SiteFooter } from "../_components/SiteFooter";
@@ -28,13 +28,13 @@ const strengths = [
 
 /* One source for the visible answers and the FAQPage data, so the two never drift. */
 const questions: { q: string; a: string; more?: ReactNode }[] = [
-  { q: "What is Codevalanche?", a: "A desktop app for Windows for coding with AI agents. It opens a project on your computer, lets you give a task to an agent or a local model, keeps the conversation for each task together and shows the changed files and diffs before you keep them." },
+  { q: "What is Codevalanche?", a: "An open-source desktop app for Windows and Linux for coding with AI agents. It opens a project on your computer, lets you give a task to an agent or a local model, keeps the conversation for each task together and shows the changed files and diffs before you keep them." },
   { q: "Who makes Codevalanche?", a: "Radovar, the software company behind this website. Codevalanche is its first product, and codevalanche.com is the product's own website." },
   { q: "How is it different from using Claude Code or Codex directly?", a: "Claude Code and Codex are agents. Codevalanche is the workspace around them: your projects, the choice of agent or local model for each task, the conversation that guided the work and the review of what changed, in one window." },
   { q: "Can I use an existing project?", a: "Yes. Open a local folder or repository and start with a focused task. Keep important work in version control and review changes before committing them." },
   { q: "Which agents can I connect?", a: "The agents and accounts supported by your installed build. Codevalanche is designed around tools such as Claude Code, Codex and supported local models." },
-  { q: "Does my code leave my computer?", a: "Your repository stays on disk. A hosted model can still receive prompts and relevant file context, so the provider and runtime you choose determine those boundaries. A supported local model runs on your own hardware.", more: <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">Read more about security</Link> },
-  { q: "Where can I download it?", a: "Codevalanche is available for Windows from codevalanche.com. Version 1.0.1 was published on 20 October 2026, and the current version, 1.1.75, on 25 November 2026.", more: <>Radovar keeps the <Link href="/changelog/" data-analytics-action="anchor" data-analytics-target="changelog_archive" data-analytics-placement="resources">early-access release history</Link>.</> },
+  { q: "Does my code leave my computer?", a: "Your repository stays on disk. A hosted model can still receive prompts and relevant file context, so the provider and runtime you choose determine those boundaries. A supported local model runs on your own hardware.", more: <Link href="/security/">Read more about security</Link> },
+  { q: "Where can I download it?", a: `From codevalanche.com, for Windows and for 64-bit Linux systems based on Debian or Ubuntu. The current version, ${CODEVALANCHE.version}, was published on ${CODEVALANCHE.published}. Some features are available only on Windows for now.`, more: <>Radovar keeps the <Link href="/changelog/">early-access release history</Link>.</> },
 ];
 
 const faqSchema = {
@@ -50,7 +50,7 @@ export default function CodevalanchePage() {
     <>
       <SiteHeader />
       <main id="top" className="site-page product-page">
-        <section className="shell page-hero" data-analytics-section="intro" aria-labelledby="product-page-title">
+        <section className="shell page-hero" aria-labelledby="product-page-title">
           <div className="page-hero--split">
             <div>
               <p className="kicker"><Image src={`${base}/codevalanche-mark.svg`} alt="" width={1156} height={695} />Codevalanche</p>
@@ -59,10 +59,10 @@ export default function CodevalanchePage() {
             <div>
               <p className="page-hero__lead">Open your project, give a task to the agent you choose and follow it from the first message to a change you have checked. In the cloud or on your own PC.</p>
               <div className="page-hero__actions">
-                <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="intro" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
-                <Link className="action-link" href="/docs/" data-analytics-action="anchor" data-analytics-target="docs" data-analytics-placement="intro">Read the guide</Link>
+                <a className="action-link action-link--primary" href="https://codevalanche.com">Visit codevalanche.com</a>
+                <Link className="action-link" href="/docs/">Read the guide</Link>
               </div>
-              <p className="page-hero__meta">Available for Windows. Current version 1.1.75, published 25 November 2026.</p>
+              <p className="page-hero__meta">Available for {CODEVALANCHE.platforms}. Current version {CODEVALANCHE.version}, published {CODEVALANCHE.published}.</p>
             </div>
           </div>
         </section>
@@ -76,11 +76,11 @@ export default function CodevalanchePage() {
             mobileDarkSrc="/media/codevalanche/task-review-detail-dark.webp"
             mobileSize={[1200, 1068]}
             alt="Codevalanche on Windows: a finished task in a sample project. The agent lists its steps and a summary, and two changed files wait for review."
-            caption="Codevalanche on Windows, working on a sample project."
+            caption="Codevalanche working on a sample project."
           />
         </div>
 
-        <section className="shell band" data-analytics-section="codevalanche" aria-labelledby="choice-title">
+        <section className="shell band" aria-labelledby="choice-title">
           <div className="band__head">
             <div>
               <p className="kicker">Your choice of agent</p>
@@ -120,7 +120,7 @@ export default function CodevalanchePage() {
           </div>
         </section>
 
-        <section className="band band--panel" data-analytics-section="resources" aria-labelledby="questions-title">
+        <section className="band band--panel" aria-labelledby="questions-title">
           <div className="shell reader-questions reader-questions--plain">
             <h2 id="questions-title">Questions and answers.</h2>
             <dl>
@@ -138,8 +138,8 @@ export default function CodevalanchePage() {
                 <p>Current availability, supported agents and downloads are on the product website.</p>
               </div>
               <div className="closing__actions">
-                <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="resources" data-analytics-section-id="resources">Visit codevalanche.com</a>
-                <Link className="action-link" href="/docs/" data-analytics-action="anchor" data-analytics-target="docs" data-analytics-placement="resources">Read the guide</Link>
+                <a className="action-link action-link--primary" href="https://codevalanche.com">Visit codevalanche.com</a>
+                <Link className="action-link" href="/docs/">Read the guide</Link>
               </div>
             </div>
           </div>

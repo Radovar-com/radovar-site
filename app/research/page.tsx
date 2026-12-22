@@ -50,7 +50,7 @@ export default function ResearchPage() {
     <>
       <SiteHeader />
       <main id="top" className="site-page research-page">
-        <section className="shell page-hero page-hero--split" data-analytics-section="intro" aria-labelledby="research-title">
+        <section className="shell page-hero page-hero--split" aria-labelledby="research-title">
           <div>
             <p className="kicker">Research</p>
             <h1 id="research-title">Experiments, <em>published in full.</em></h1>
@@ -58,8 +58,8 @@ export default function ResearchPage() {
           <p className="page-hero__lead">We test ideas about AI systems before we build on them, and we publish what we find: the question, the conditions, every result including the ones that did not work, and what we will not claim.</p>
         </section>
 
-        <section className="shell band band--tight" data-analytics-section="resources" aria-labelledby="featured-title">
-          <Link className="research-feature" href={featured.href} data-analytics-action="anchor" data-analytics-placement="resources">
+        <section className="shell band band--tight" aria-labelledby="featured-title">
+          <Link className="research-feature" href={featured.href}>
             <div className="research-feature__cover" aria-hidden="true">
               <p className="research-feature__cover-title">64-step memory task, accuracy</p>
               <div className="research-feature__bars">
@@ -83,7 +83,7 @@ export default function ResearchPage() {
           </Link>
         </section>
 
-        <section className="shell band" data-analytics-section="company" aria-labelledby="how-title">
+        <section className="shell band" aria-labelledby="how-title">
           <div className="band__head">
             <div>
               <p className="kicker">How we publish</p>
@@ -99,7 +99,7 @@ export default function ResearchPage() {
               </article>
             ))}
           </div>
-          <p className="research-more">More experiments will appear here as they finish. Questions about our research: <a href="mailto:info@radovar.com" data-analytics-action="contact" data-analytics-contact="info" data-analytics-placement="inline">info@radovar.com</a></p>
+          <p className="research-more">More experiments will appear here as they finish. Questions about our research: <a href="mailto:info@radovar.com">info@radovar.com</a></p>
         </section>
         <PageSchema {...page} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, "\\u003c") }} />

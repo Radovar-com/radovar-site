@@ -23,7 +23,7 @@ test('PR checks cannot publish and the verified canonical main is the only Radov
   assert.match(block(deploy, 'permissions', 4), /id-token: write/);
 });
 
-test('build gates audit and real browser policy/refusal tests using an immutable common fixture', () => {
+test('build gates audit and real browser policy/no-analytics tests using an immutable common fixture', () => {
   const build = block(block(workflow, 'jobs', 0), 'build', 2);
   assert.match(build, /repository: Radovar-com\/codevalanche-site\s+ref: [a-f0-9]{40}\s+path: shared-codevalanche\s+persist-credentials: false/);
   assert.match(build, /npm audit --audit-level=high/);

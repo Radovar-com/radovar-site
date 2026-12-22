@@ -18,7 +18,7 @@ export default function TermsPage() {
       kicker="Terms"
       title="Website and product terms."
       intro="These terms cover this website and the use of Codevalanche. They explain acceptable use, how the product is provided and how to contact Radovar."
-      updated="14 November 2026"
+      updated="22 December 2026"
     >
       <PageSchema {...page} />
       <h2>Who you are agreeing with</h2>
@@ -60,7 +60,7 @@ export default function TermsPage() {
         <li>
           Do not attempt to break, probe, or overload infrastructure that belongs to us or
           to a model provider you reach through Codevalanche. If you want to test our security,
-          see <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">the Security page</Link> and tell us first.
+          see <Link href="/security/">the Security page</Link> and tell us first.
         </li>
         <li>
           Do not redistribute Codevalanche builds as though they were your own product.
@@ -77,11 +77,8 @@ export default function TermsPage() {
 
       <h2>This website</h2>
       <p>
-        Optional website analytics requires a separate choice and is not enabled for this
-        release. Declining or withdrawing does not prevent access to the website, product
-        information, account, or downloads. Manage cookies in the footer opens your
-        preferences. <Link href="/privacy/">The Privacy page</Link> explains storage and
-        the separate signed-in account activity choice.
+        This website asks for no cookies and does not track you.{" "}
+        <Link href="/privacy/">The Privacy page</Link> explains the anonymous page counts we keep.
       </p>
       <p>
         The text and design of radovar.com belong to Radovar. You are welcome to quote and
@@ -92,7 +89,7 @@ export default function TermsPage() {
       <p>
         If these terms change, the date at the top changes with them. If something here is
         unclear or you need a different arrangement for your organisation, write to{" "}
-        <a href="mailto:info@radovar.com" data-analytics-action="contact" data-analytics-contact="info" data-analytics-placement="inline">info@radovar.com</a> and we will talk it through.
+        <a href="mailto:info@radovar.com">info@radovar.com</a> and we will talk it through.
       </p>
     </DocPage>
   )

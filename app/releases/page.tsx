@@ -22,7 +22,7 @@ export default function ReleasesPage() {
       <meta httpEquiv="refresh" content={`0; url=${process.env.BASE_PATH || ""}/changelog/`} />
       <p>
         Go to the{" "}
-        <Link href="/changelog/" data-analytics-action="anchor" data-analytics-target="changelog_archive" data-analytics-placement="resources">release history</Link>.
+        <Link href="/changelog/">release history</Link>.
       </p>
     </DocPage>
   )

@@ -14,7 +14,6 @@ const shared = process.env.OWNED_ANALYTICS_SITE_ROOT ?? path.resolve(root, '../o
 const { chromium } = createRequire(path.join(shared, 'package.json'))('playwright');
 const prefix = process.env.BASE_PATH ?? '';
 const routes = ['/', '/codevalanche/', '/company/', '/press/', '/docs/', '/security/', '/privacy/', '/terms/', '/changelog/', '/releases/', '/research/', '/research/wave-ai/'];
-const pageIds = { '/': 'home', '/codevalanche/': 'codevalanche', '/company/': 'company', '/press/': 'press', '/docs/': 'docs', '/security/': 'security', '/privacy/': 'privacy', '/terms/': 'terms', '/changelog/': 'changelog_archive', '/releases/': 'releases_archive', '/research/': 'research', '/research/wave-ai/': 'research_wave_ai' };
 const inline = /<script\b([^>]*?)>([\s\S]*?)<\/script\s*>/gi;
 const cspMeta = /<meta http-equiv="Content-Security-Policy" content="([^"]+)" data-radovar-security="export">/g;
 const problems = [];
@@ -112,9 +111,8 @@ async function context(options = {}) {
 async function ready(page, route = '/') {
   await page.goto(origin + prefix + route);
   assert.equal(await page.evaluate(() => document.characterSet), 'UTF-8', 'export charset works without a response encoding header');
-  await page.waitForFunction(() => window.RadovarAnalytics?.consentManager);
-  await page.waitForFunction((expected) => window.RadovarAnalytics.pageId === expected, pageIds[route.split('?')[0]] ?? 'not_found');
-  assert.equal(await page.evaluate(() => window.RadovarAnalytics.status()), 'not_configured', 'localhost export never inherits production collection');
+  await page.waitForFunction(() => document.documentElement.classList.contains('motion') || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  await page.waitForLoadState('networkidle');
 }
 
 async function takeViolations(page) {
@@ -130,12 +128,6 @@ try {
   assert.equal(await page.getByRole('tab', { name: 'Your review', exact: true }).getAttribute('aria-selected'), 'true');
   await page.getByRole('tab', { name: 'Your agents', exact: true }).click();
   assert.equal(await page.getByRole('tab', { name: 'Your agents', exact: true }).getAttribute('aria-selected'), 'true');
-  await page.getByRole('button', { name: 'Decline', exact: true }).click();
-  await page.getByRole('button', { name: 'Manage cookies', exact: true }).click();
-  await page.getByRole('dialog', { name: 'Cookie preferences', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Accept analytics', exact: true }).click();
-  await page.waitForFunction(() => document.querySelector('[role="dialog"]') === null);
-  assert.equal(await page.evaluate(() => window.RadovarAnalytics.consentManager.getCollectionContext({ touchActivity: false })), null, 'consent cannot enable a production collector on localhost');
   await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await page.evaluate(() => { window.__securityOriginalDocument = true; });
@@ -144,7 +136,6 @@ try {
   for (const route of clientRoutes) {
     await page.locator(`footer a[href="${prefix}${route}"]`).first().click();
     await page.waitForURL(origin + prefix + route);
-    await page.waitForFunction((expected) => window.RadovarAnalytics.pageId === expected, pageIds[route]);
     await page.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(await page.evaluate(() => window.__securityOriginalDocument), true, `real Next client navigation to ${route}`);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
@@ -152,7 +143,6 @@ try {
   }
   await page.goBack();
   await page.waitForURL(origin + prefix + clientRoutes.at(-2));
-  await page.waitForFunction((expected) => window.RadovarAnalytics.pageId === expected, pageIds[clientRoutes.at(-2)]);
   assert.equal(await page.evaluate(() => window.__securityOriginalDocument), true, 'Back retains the client document');
   await takeViolations(page);
   await page.goto(origin + prefix + '/releases/');
@@ -164,14 +154,13 @@ try {
     await page.getByRole('heading', { level: 1 }).waitFor();
     await takeViolations(page);
   }
-  assert.deepEqual(violations, [], 'normal direct/client routes, theme, tabs and consent have no CSP violations');
+  assert.deepEqual(violations, [], 'normal direct/client routes, theme and tabs have no CSP violations');
   await ctx.close();
 
   const mobile = await context({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   const m = await mobile.newPage();
   await ready(m);
   assert.equal(await m.locator('html').getAttribute('data-theme'), 'dark');
-  await m.getByRole('button', { name: 'Decline', exact: true }).click();
   await m.locator('.nav__menu summary').click();
   await m.locator('.nav__panel a').filter({ hasText: 'Company' }).click();
   await m.waitForURL(origin + prefix + '/company/');
@@ -196,7 +185,7 @@ try {
   assert.equal(collectorHits, 0, 'external-origin collector was blocked before network I/O');
   await attack.close();
   assert.deepEqual(problems, [], 'no client or fixture exceptions');
-  console.log(`PASS production CSP: ${documents.length} HTML files/${observedHashes.size} exact shared hashes; ${routes.length} direct and client routes + 404; desktop/mobile theme, tabs and consent; zero normal violations; inline injection and external-origin collector blocked.`);
+  console.log(`PASS production CSP: ${documents.length} HTML files/${observedHashes.size} exact shared hashes; ${routes.length} direct and client routes + 404; desktop/mobile theme and tabs; zero normal violations; inline injection and external-origin collector blocked.`);
 } finally {
   await browser.close();
   server.closeAllConnections();

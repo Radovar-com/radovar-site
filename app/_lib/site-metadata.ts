@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 
+/** The current public release. Change it here with every release; public/llms.txt repeats it and a test keeps the two equal. */
+export const CODEVALANCHE = {
+  version: "1.1.89",
+  published: "22 December 2026",
+  platforms: "Windows and Linux",
+  operatingSystem: "Windows, Linux",
+  product: "https://codevalanche.com",
+  source: "https://github.com/Radovar-com/Codevalanche",
+};
+
 export const SITE_URL = "https://radovar.com";
 export const HOME_TITLE = "Radovar | Makers of Codevalanche, an AI coding workspace";
 export const SITE_DESCRIPTION = "Radovar builds software that keeps people in charge of AI agents. Discover Codevalanche, our desktop workspace for AI-assisted development.";

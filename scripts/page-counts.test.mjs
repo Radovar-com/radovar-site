@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countPage, pageCountId, pageCountsUrl, referrerSource } from '../app/analytics/pageCounts.ts';
-import { analyticsCollectorOrigin } from '../app/analytics/config.ts';
+import { collectorOrigin, countPage, knownPageId, pageCountId, pageCountsUrl, referrerSource } from '../app/analytics/pageCounts.ts';
 
 const origin = 'https://radovar.com';
 const host = (navigator = {}) => {
@@ -10,7 +9,7 @@ const host = (navigator = {}) => {
 };
 
 test('the count goes to the collector origin the CSP already allows', () => {
-  assert.equal(new URL(pageCountsUrl).origin, analyticsCollectorOrigin);
+  assert.equal(new URL(pageCountsUrl).origin, collectorOrigin);
 });
 
 test('referrer is reduced to one coarse bucket', () => {
@@ -24,6 +23,9 @@ test('referrer is reduced to one coarse bucket', () => {
 });
 
 test('known pages keep their id, articles get one from the path, anything else is other', () => {
+  assert.equal(knownPageId('/'), 'home');
+  assert.equal(knownPageId('/research/wave-ai/'), 'research_wave_ai');
+  assert.equal(knownPageId('/wp-admin/'), 'not_found');
   assert.equal(pageCountId('/', 'home'), 'home');
   assert.equal(pageCountId('/press/codevalanche-1-1-68/', 'not_found'), 'press_codevalanche_1_1_68');
   assert.equal(pageCountId('/wp-admin/', 'not_found'), 'other');
