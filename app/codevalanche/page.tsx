@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CODEVALANCHE, createPageMetadata } from "../_lib/site-metadata";
+import { CODEVALANCHE, createPageMetadata, shotPath } from "../_lib/site-metadata";
 import { PageSchema } from "../_components/PageSchema";
 import { SiteHeader } from "../_components/SiteHeader";
 import { SiteFooter } from "../_components/SiteFooter";
@@ -70,12 +70,11 @@ export default function CodevalanchePage() {
           <AppShot
             stage
             priority
-            src="/media/codevalanche/task-review-light.webp"
-            darkSrc="/media/codevalanche/task-review-dark.webp"
-            mobileSrc="/media/codevalanche/task-review-detail-light.webp"
-            mobileDarkSrc="/media/codevalanche/task-review-detail-dark.webp"
-            mobileSize={[1200, 1068]}
-            alt="Codevalanche on Windows: a finished task in a sample project. The agent lists its steps and a summary, and two changed files wait for review."
+            src={shotPath("task-review-light.webp")}
+            darkSrc={shotPath("task-review-dark.webp")}
+            mobileSrc={shotPath("task-review-detail-light.webp")}
+            mobileDarkSrc={shotPath("task-review-detail-dark.webp")}
+            alt="Codevalanche on Windows: a finished task in a sample project. The agent sums up what it did on the left, and the two files it changed are open for review on the right."
             caption="Codevalanche working on a sample project."
           />
         </div>

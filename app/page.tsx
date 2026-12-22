@@ -3,7 +3,7 @@ import Image from "next/image";
 import { SiteHeader } from "./_components/SiteHeader";
 import { SiteFooter } from "./_components/SiteFooter";
 import { PageSchema } from "./_components/PageSchema";
-import { CODEVALANCHE, SITE_DESCRIPTION } from "./_lib/site-metadata";
+import { CODEVALANCHE, SITE_DESCRIPTION, shotPath } from "./_lib/site-metadata";
 import { AppShot, Terrain } from "./_components/AppShot";
 import { LandscapeScene } from "./_components/LandscapeScene";
 import { Flight } from "./_components/Motion";
@@ -38,11 +38,10 @@ export default function HomePage() {
             </div>
             <AppShot
               className="intro-shot"
-              src="/media/codevalanche/task-review-light.webp"
-              darkSrc="/media/codevalanche/task-review-dark.webp"
-              mobileSrc="/media/codevalanche/task-review-detail-light.webp"
-              mobileDarkSrc="/media/codevalanche/task-review-detail-dark.webp"
-              mobileSize={[1200, 1068]}
+              src={shotPath("task-review-light.webp")}
+              darkSrc={shotPath("task-review-dark.webp")}
+              mobileSrc={shotPath("task-review-detail-light.webp")}
+              mobileDarkSrc={shotPath("task-review-detail-dark.webp")}
               alt="Codevalanche with a sample project: the conversation with the agent and the changes it made, ready for review."
               priority
             />
@@ -94,10 +93,10 @@ export default function HomePage() {
             </div>
             <AppShot
               className="feature__visual"
-              src="/media/codevalanche/approval-detail.webp"
-              darkSrc="/media/codevalanche/approval-detail-dark.webp"
-              width={1400}
-              height={1256}
+              src={shotPath("approval-detail.webp")}
+              darkSrc={shotPath("approval-detail-dark.webp")}
+              width={1467}
+              height={1224}
               alt="Codevalanche asks for approval before the agent runs a terminal command, with Allow once and Deny buttons."
               caption="You choose when an agent has to ask before it runs a command."
             />

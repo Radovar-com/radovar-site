@@ -9,7 +9,6 @@ type AppShotProps = {
   darkSrc?: string;
   mobileSrc?: string;
   mobileDarkSrc?: string;
-  mobileSize?: [number, number];
   width?: number;
   height?: number;
   caption?: string;
@@ -29,7 +28,7 @@ export function Terrain() {
   );
 }
 
-export function AppShot({ src, alt, darkSrc, mobileSrc, mobileDarkSrc, mobileSize, width = 2000, height = 1250, caption, stage = false, priority = false, className }: AppShotProps) {
+export function AppShot({ src, alt, darkSrc, mobileSrc, mobileDarkSrc, width = 2000, height = 1250, caption, stage = false, priority = false, className }: AppShotProps) {
   const base = process.env.BASE_PATH || "";
   const classes = ["app-shot", stage && "app-shot--stage", darkSrc && "app-shot--themed", className].filter(Boolean).join(" ");
   // Match the shell gutter and the existing stage/feature/explorer mobile insets.
@@ -43,7 +42,7 @@ export function AppShot({ src, alt, darkSrc, mobileSrc, mobileDarkSrc, mobileSiz
     const crop = mobileFile ? responsiveShots[mobileFile] : undefined;
     return (
       <picture key={file}>
-        {mobileFile ? <source media="(max-width: 760px)" srcSet={crop ? crop.candidates.map(candidate => `${base}${candidate.src} ${candidate.width}w`).join(", ") : `${base}${mobileFile}`} sizes={crop ? mobileSizes : undefined} width={crop?.width ?? mobileSize?.[0]} height={crop?.height ?? mobileSize?.[1]} /> : null}
+        {mobileFile ? <source media="(max-width: 760px)" srcSet={crop ? crop.candidates.map(candidate => `${base}${candidate.src} ${candidate.width}w`).join(", ") : `${base}${mobileFile}`} sizes={crop ? mobileSizes : undefined} width={crop?.width} height={crop?.height} /> : null}
         <img className={dark ? "app-shot__img app-shot__img--dark" : "app-shot__img"} src={`${base}${file}`} alt={alt} width={width} height={height} loading={priority && !dark ? "eager" : "lazy"} decoding="async" fetchPriority={priority && !dark ? "high" : undefined} />
       </picture>
     );
