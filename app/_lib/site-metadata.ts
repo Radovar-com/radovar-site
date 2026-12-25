@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 /** The current public release. Change it here with every release; public/llms.txt repeats it and a test keeps the two equal. */
 export const CODEVALANCHE = {
   version: "1.1.91",
-  published: "25 December 2026",
+  published: "26 December 2026",
   platforms: "Windows and Linux",
   operatingSystem: "Windows, Linux",
   product: "https://codevalanche.com",
