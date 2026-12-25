@@ -1,180 +1,180 @@
 {
-  "/media/codevalanche/1.1.90/approval-detail.webp": {
+  "/media/codevalanche/1.1.91/approval-detail.webp": {
     "width": 1467,
     "height": 1224,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail-640.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail-960.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail.webp",
         "width": 1467
       }
     ]
   },
-  "/media/codevalanche/1.1.90/approval-detail-dark.webp": {
+  "/media/codevalanche/1.1.91/approval-detail-dark.webp": {
     "width": 1467,
     "height": 1224,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail-dark-640.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail-dark-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail-dark-960.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail-dark-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/approval-detail-dark.webp",
+        "src": "/media/codevalanche/1.1.91/approval-detail-dark.webp",
         "width": 1467
       }
     ]
   },
-  "/media/codevalanche/1.1.90/task-brief-detail-light.webp": {
+  "/media/codevalanche/1.1.91/task-brief-detail-light.webp": {
     "width": 1578,
     "height": 1716,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-light-640.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-light-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-light-960.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-light-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-light.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-light.webp",
         "width": 1578
       }
     ]
   },
-  "/media/codevalanche/1.1.90/task-brief-detail-dark.webp": {
+  "/media/codevalanche/1.1.91/task-brief-detail-dark.webp": {
     "width": 1578,
     "height": 1716,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-dark-640.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-dark-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-dark-960.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-dark-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-brief-detail-dark.webp",
+        "src": "/media/codevalanche/1.1.91/task-brief-detail-dark.webp",
         "width": 1578
       }
     ]
   },
-  "/media/codevalanche/1.1.90/choose-agent-detail-light.webp": {
+  "/media/codevalanche/1.1.91/choose-agent-detail-light.webp": {
     "width": 1578,
     "height": 1716,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-light-640.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-light-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-light-960.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-light-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-light.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-light.webp",
         "width": 1578
       }
     ]
   },
-  "/media/codevalanche/1.1.90/choose-agent-detail-dark.webp": {
+  "/media/codevalanche/1.1.91/choose-agent-detail-dark.webp": {
     "width": 1578,
     "height": 1716,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-dark-640.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-dark-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-dark-960.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-dark-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/choose-agent-detail-dark.webp",
+        "src": "/media/codevalanche/1.1.91/choose-agent-detail-dark.webp",
         "width": 1578
       }
     ]
   },
-  "/media/codevalanche/1.1.90/changes-detail-light.webp": {
+  "/media/codevalanche/1.1.91/changes-detail-light.webp": {
     "width": 1440,
     "height": 1992,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-light-640.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-light-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-light-960.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-light-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-light.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-light.webp",
         "width": 1440
       }
     ]
   },
-  "/media/codevalanche/1.1.90/changes-detail-dark.webp": {
+  "/media/codevalanche/1.1.91/changes-detail-dark.webp": {
     "width": 1440,
     "height": 1992,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-dark-640.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-dark-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-dark-960.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-dark-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/changes-detail-dark.webp",
+        "src": "/media/codevalanche/1.1.91/changes-detail-dark.webp",
         "width": 1440
       }
     ]
   },
-  "/media/codevalanche/1.1.90/task-review-detail-light.webp": {
+  "/media/codevalanche/1.1.91/task-review-detail-light.webp": {
     "width": 1467,
     "height": 1380,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-light-640.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-light-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-light-960.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-light-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-light.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-light.webp",
         "width": 1467
       }
     ]
   },
-  "/media/codevalanche/1.1.90/task-review-detail-dark.webp": {
+  "/media/codevalanche/1.1.91/task-review-detail-dark.webp": {
     "width": 1467,
     "height": 1380,
     "candidates": [
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-dark-640.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-dark-640.webp",
         "width": 640
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-dark-960.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-dark-960.webp",
         "width": 960
       },
       {
-        "src": "/media/codevalanche/1.1.90/task-review-detail-dark.webp",
+        "src": "/media/codevalanche/1.1.91/task-review-detail-dark.webp",
         "width": 1467
       }
     ]

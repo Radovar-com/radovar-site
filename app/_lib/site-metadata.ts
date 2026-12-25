@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 /** The current public release. Change it here with every release; public/llms.txt repeats it and a test keeps the two equal. */
 export const CODEVALANCHE = {
-  version: "1.1.90",
-  published: "22 December 2026",
+  version: "1.1.91",
+  published: "26 December 2026",
   platforms: "Windows and Linux",
   operatingSystem: "Windows, Linux",
   product: "https://codevalanche.com",
@@ -15,8 +15,8 @@ export const CODEVALANCHE = {
  * folder named after that version; then write the version you compared with in checkedAgainst (a test asks for it).
  */
 export const CODEVALANCHE_SHOTS = {
-  takenFrom: "1.1.90",
-  checkedAgainst: "1.1.90",
+  takenFrom: "1.1.91",
+  checkedAgainst: "1.1.91",
 };
 
 export const shotPath = (file: string) => `/media/codevalanche/${CODEVALANCHE_SHOTS.takenFrom}/${file}`;
