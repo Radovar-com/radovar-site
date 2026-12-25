@@ -2,7 +2,7 @@
 
 The source of [radovar.com](https://radovar.com), the website of Radovar.
 
-Radovar makes [Codevalanche](https://codevalanche.com), a Windows desktop app that runs Claude Code, Codex and local models in one place. Product information, downloads and the changelog live on codevalanche.com.
+Radovar makes [Codevalanche](https://codevalanche.com), an open-source desktop app for Windows and Linux that runs Claude Code, Codex and local models in one place. Product information, downloads and the changelog live on codevalanche.com.
 
 ## Build
 
