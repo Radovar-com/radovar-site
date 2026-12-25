@@ -15,8 +15,8 @@ export const CODEVALANCHE = {
  * folder named after that version; then write the version you compared with in checkedAgainst (a test asks for it).
  */
 export const CODEVALANCHE_SHOTS = {
-  takenFrom: "1.1.90",
-  checkedAgainst: "1.1.90",
+  takenFrom: "1.1.91",
+  checkedAgainst: "1.1.91",
 };
 
 export const shotPath = (file: string) => `/media/codevalanche/${CODEVALANCHE_SHOTS.takenFrom}/${file}`;

@@ -7,7 +7,7 @@ import { shotPath } from "../_lib/site-metadata";
 
 const views = [
   { name: "Your project", title: "Give the task a home.", copy: "Open a folder that is already on your PC and describe the change in plain words. Each task keeps its own conversation, so you can come back to it without starting from scratch.", image: "task-brief", alt: "Codevalanche with a sample project open and a task typed into the message box, ready to send." },
-  { name: "Your agents", title: "Choose how the work runs.", copy: "Connect the AI providers and accounts you already use, or a supported local model. Your project and conversation stay the same when you switch.", image: "choose-agent", alt: "Codevalanche with the model list open: tabs for Claude, Codex, Gemini and local models, and Opus 5.6 selected." },
+  { name: "Your agents", title: "Choose how the work runs.", copy: "Connect the AI providers and accounts you already use, or a supported local model. Your project and conversation stay the same when you switch.", image: "choose-agent", alt: "Codevalanche with the model list open: tabs for Codex and Claude, and Opus 5.6 selected." },
   { name: "Your review", title: "Check what actually changed.", copy: "Read the exact changes in every file and the result of the checks before you decide what to keep.", image: "changes", alt: "Codevalanche showing the line-by-line changes an agent made to two files in a sample project." },
 ];
 
