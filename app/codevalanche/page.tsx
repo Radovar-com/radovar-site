@@ -74,7 +74,7 @@ export default function CodevalanchePage() {
             darkSrc={shotPath("task-review-dark.webp")}
             mobileSrc={shotPath("task-review-detail-light.webp")}
             mobileDarkSrc={shotPath("task-review-detail-dark.webp")}
-            alt="Codevalanche on Windows: a finished task in a sample project. The agent sums up what it did on the left, and the two files it changed are open for review on the right."
+            alt="Codevalanche with a finished task in a sample project. The agent sums up what it did on the left, and the two files it changed are open for review on the right."
             caption="Codevalanche working on a sample project."
           />
         </div>
