@@ -6,7 +6,14 @@
     <atom:link href="https://radovar.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Dated updates from Radovar, the company behind Codevalanche.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 18:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Why did the talking portrait’s mouth snap shut?</title>
+      <link>https://radovar.com/research/talking-portrait/</link>
+      <guid isPermaLink="false">radovar-research-2026-12-28-talking-portrait</guid>
+      <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+      <description>We gave two versions of an AI portrait the same speech instructions, and one mouth snapped shut in a single frame. An offline experiment with a one-minute film, every measurement and its limits.</description>
+    </item>
     <item>
       <title>Codevalanche is now open source</title>
       <link>https://radovar.com/press/codevalanche-open-source/</link>
