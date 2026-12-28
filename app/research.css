@@ -70,3 +70,31 @@
   .research-feature, .research-rules { grid-template-columns:minmax(0,1fr); }
 }
 .research-page .band--tight + .band { padding-top:clamp(48px,6vw,96px); }
+
+/* Talking portrait article */
+.film { margin:0 0 34px; }
+.film video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--line); border-radius:6px; background:#faf9f5; }
+.film figcaption, .lips figcaption { margin-top:12px; color:var(--ink-muted); font-size:13px; line-height:1.6; }
+.lips { margin:28px 0 34px; }
+.lips__pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.docPage .doc .lips__pair p { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 10px; margin:0 0 8px; color:var(--ink-soft); font-size:14px; }
+.lips__pair strong { color:var(--accent); font-size:20px; font-weight:500; font-variant-numeric:tabular-nums; }
+.lips__pair img { display:block; width:100%; height:auto; border-radius:6px; }
+.lips__controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px; }
+.lips__controls button { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:6px; background:var(--paper-raised); color:var(--ink); font-size:18px; cursor:pointer; }
+.lips__controls button:disabled { opacity:.4; cursor:default; }
+.lips__controls button:focus-visible, .lips__controls input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.lips__controls input { flex:1 1 120px; min-width:0; min-height:44px; accent-color:var(--accent); }
+.lips__now { color:var(--ink-soft); font-size:14px; font-variant-numeric:tabular-nums; }
+.docPage .doc table.lip-table { width:100%; }
+.docPage .doc table.lip-table td, .docPage .doc table.lip-table thead th { font-variant-numeric:tabular-nums; }
+@media (max-width:640px) {
+  .docPage .doc table.lip-table { display:table; }
+  .docPage .doc table.lip-table thead { display:table-header-group; }
+  .docPage .doc table.lip-table tbody { display:table-row-group; }
+  .docPage .doc table.lip-table tr { display:table-row; }
+  .docPage .doc table.lip-table th, .docPage .doc table.lip-table td { display:table-cell; padding:10px 8px 10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .docPage .doc table.lip-table th { width:auto; }
+}
+.research-feature__image { display:block; width:100%; height:auto; border-radius:18px; }
+.research-feature + .research-feature { margin-top:clamp(56px,7vw,104px); }

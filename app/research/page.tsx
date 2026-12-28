@@ -29,8 +29,17 @@ const featured = {
   ],
 };
 
+const newest = {
+  href: "/research/talking-portrait/",
+  date: "28 December 2026",
+  iso: "2026-12-28",
+  title: "Why did the talking portrait’s mouth snap shut?",
+  copy: "Two versions of an AI portrait got the same speech instructions. One mouth closed in a single frame. We followed it frame by frame to a wrong assumption about silence.",
+  facts: ["One-minute film", "3 versions", "12,405 measured frames"],
+};
+
 const principles = [
-  { n: "01", title: "The question comes first.", copy: "We write down the question, the comparisons and what would count as a result before the first run." },
+  { n: "01", title: "The question comes first.", copy: "For a planned experiment we write down the question, the comparisons and what would count as a result before the first run. When we investigate something that went wrong, we say so." },
   { n: "02", title: "Every result is published.", copy: "Including the probes that failed and the runs we stopped. A result that did not work still tells you something." },
   { n: "03", title: "You can check the numbers.", copy: "Each write-up comes with its conditions, its limits and a data file with every number on the page." },
 ];
@@ -42,7 +51,7 @@ const collection = {
   name: "Radovar research",
   url: `${SITE_URL}${page.path}`,
   publisher: { "@id": `${SITE_URL}/#organization` },
-  hasPart: [{ "@id": `${SITE_URL}${featured.href}#article` }],
+  hasPart: [{ "@id": `${SITE_URL}${newest.href}#article` }, { "@id": `${SITE_URL}${featured.href}#article` }],
 };
 
 export default function ResearchPage() {
@@ -58,7 +67,17 @@ export default function ResearchPage() {
           <p className="page-hero__lead">We test ideas about AI systems before we build on them, and we publish what we find: the question, the conditions, every result including the ones that did not work, and what we will not claim.</p>
         </section>
 
-        <section className="shell band band--tight" data-analytics-section="resources" aria-labelledby="featured-title">
+        <section className="shell band band--tight" data-analytics-section="resources" aria-labelledby="newest-title">
+          <Link className="research-feature" href={newest.href} data-analytics-action="anchor" data-analytics-placement="resources">
+            <img className="research-feature__image" src={`${process.env.BASE_PATH || ""}/media/research/buddy/poster.webp`} alt="" width={1440} height={810} />
+            <div className="research-feature__body">
+              <p className="research-feature__meta"><time dateTime={newest.iso}>{newest.date}</time> · Experiment</p>
+              <h2 id="newest-title">{newest.title}</h2>
+              <p>{newest.copy}</p>
+              <ul>{newest.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+              <span className="action-link research-feature__cta">Read the experiment</span>
+            </div>
+          </Link>
           <Link className="research-feature" href={featured.href} data-analytics-action="anchor" data-analytics-placement="resources">
             <div className="research-feature__cover" aria-hidden="true">
               <p className="research-feature__cover-title">64-step memory task, accuracy</p>

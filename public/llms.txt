@@ -29,6 +29,7 @@
 - [Getting started](https://radovar.com/docs/): open a project, connect an agent, review the changes.
 - [Security](https://radovar.com/security/): what stays on your computer and what a hosted model can receive.
 - [Research](https://radovar.com/research/): experiments we run, published in full with methods, controls and limits.
+- [Research: why did the talking portrait’s mouth snap shut?](https://radovar.com/research/talking-portrait/): an offline experiment with AI portraits, with a film, measurements and limits. It is not a Codevalanche feature.
 - [Research: can coupled oscillators act as memory for AI?](https://radovar.com/research/wave-ai/): a month-long experiment with its setup, controls, results and limits.
 - [Release history](https://radovar.com/changelog/): the early-access builds of June and July 2026 and their dates.
 - [Codevalanche is now open source](https://radovar.com/press/codevalanche-open-source/): why the desktop app's code is public and how to take part.

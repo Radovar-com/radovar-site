@@ -18,6 +18,7 @@ const pages = [
   { route: '/terms/', title: 'Terms | Radovar', description: 'The terms that apply to this website and to Codevalanche.' },
   { route: '/press/', title: 'Updates | Radovar', description: 'Dated updates, company facts, logos and press contact for Radovar and Codevalanche.' },
   { route: '/research/', title: 'Research | Radovar', description: 'Experiments Radovar runs on AI systems, published in full with their methods, controls, results and limits, including the results that did not work.' },
+  { route: '/research/talking-portrait/', image: `${site}/research/buddy-social.png`, imageAlt: 'Two portraits. One voice. Ada and Elena, two AI-generated portraits, in consecutive frames of a scripted offline film.', title: 'Why did the talking portrait’s mouth snap shut? | Radovar', description: 'We gave two versions of an AI portrait the same speech instructions, and one mouth snapped shut in a single frame. An offline experiment with a one-minute film, every measurement and its limits.' },
   { route: '/research/wave-ai/', image: `${site}/research/wave-ai-social.png`, imageAlt: 'Can coupled oscillators act as memory for AI? Accuracy on the 64-step memory task: Wave 72.0%, GRU 76.5%, SSM 53.5%.', title: 'Wave AI: can coupled oscillators act as memory? | Radovar', description: 'Our month-long experiment testing networks of coupled oscillators as memory for AI models: the setup, the controls, every result including the negative ones, and what we will and will not claim.' },
   { route: '/changelog/', title: 'Release history | Radovar', description: 'Every early-access Codevalanche build published between 17 June and 2 July 2026, with its date, including the one we pulled.' },
 ];
@@ -135,4 +136,4 @@ assert.equal(social.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'share a
 assert.equal(social.subarray(12, 16).toString('ascii'), 'IHDR', 'share asset contains a PNG header');
 assert.equal(social.readUInt32BE(16), 1200, 'share asset is 1200px wide');
 assert.equal(social.readUInt32BE(20), 630, 'share asset is 630px high');
-console.log('PASS SEO export: 11 unique page titles/descriptions, self canonicals, route Open Graph/Twitter tags, Radovar PNG, sitemap, robots, and noindex 404.');
+console.log('PASS SEO export: 12 unique page titles/descriptions, self canonicals, route Open Graph/Twitter tags, Radovar PNG, sitemap, robots, and noindex 404.');
