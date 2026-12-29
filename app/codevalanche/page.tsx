@@ -7,6 +7,7 @@ import { SiteHeader } from "../_components/SiteHeader";
 import { SiteFooter } from "../_components/SiteFooter";
 import { AppShot } from "../_components/AppShot";
 import { Flight } from "../_components/Motion";
+import { WhileAgentsWork } from "../_components/WhileAgentsWork";
 import { ProductExplorer } from "../_components/ProductExplorer";
 import { Spot } from "../_components/Spot";
 import "../site.css";
@@ -15,7 +16,7 @@ import "../home.css";
 const page = {
   title: "Codevalanche",
   path: "/codevalanche/",
-  description: "Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, and a review of every change in one window.",
+  description: "Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, a review of every change, an arcade and a video editor in one window.",
 };
 
 export const metadata = createPageMetadata(page);
@@ -33,6 +34,7 @@ const questions: { q: string; a: string; more?: ReactNode }[] = [
   { q: "How is it different from using Claude Code or Codex directly?", a: "Claude Code and Codex are agents. Codevalanche is the workspace around them: your projects, the choice of agent or local model for each task, the conversation that guided the work and the review of what changed, in one window." },
   { q: "Can I use an existing project?", a: "Yes. Open a local folder or repository and start with a focused task. Keep important work in version control and review changes before committing them." },
   { q: "Which agents can I connect?", a: "The agents and accounts supported by your installed build. Codevalanche is designed around tools such as Claude Code, Codex and supported local models." },
+  { q: "What are Arcade and the video editor for?", a: "Arcade has twelve offline games for the minutes in which your agents work, and it tells you when an agent has finished or needs an answer. You can also describe a puzzle and have an agent build it. The video editor has tracks for video, pictures, titles, sound and effects, so you can cut a video about your work next to the conversation. MP4 export, window recording and captions from speech are on Windows for now." },
   { q: "Does my code leave my computer?", a: "Your repository stays on disk. A hosted model can still receive prompts and relevant file context, so the provider and runtime you choose determine those boundaries. A supported local model runs on your own hardware.", more: <Link href="/security/" data-analytics-action="anchor" data-analytics-target="security" data-analytics-placement="resources">Read more about security</Link> },
   { q: "Where can I download it?", a: `From codevalanche.com, for Windows and for 64-bit Linux systems based on Debian or Ubuntu. The current version, ${CODEVALANCHE.version}, was published on ${CODEVALANCHE.published}. Some features are available only on Windows for now.`, more: <>Radovar keeps the <Link href="/changelog/" data-analytics-action="anchor" data-analytics-target="changelog_archive" data-analytics-placement="resources">early-access release history</Link>.</> },
 ];
@@ -78,6 +80,8 @@ export default function CodevalanchePage() {
             caption="Codevalanche working on a sample project."
           />
         </div>
+
+        <WhileAgentsWork clips />
 
         <section className="shell band" data-analytics-section="codevalanche" aria-labelledby="choice-title">
           <div className="band__head">

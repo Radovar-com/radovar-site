@@ -178,5 +178,77 @@
         "width": 1467
       }
     ]
+  },
+  "/media/codevalanche/1.1.93/arcade-detail-light.webp": {
+    "width": 1467,
+    "height": 1228,
+    "candidates": [
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-light-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-light-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-light.webp",
+        "width": 1467
+      }
+    ]
+  },
+  "/media/codevalanche/1.1.93/arcade-detail-dark.webp": {
+    "width": 1467,
+    "height": 1228,
+    "candidates": [
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-dark-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/arcade-detail-dark.webp",
+        "width": 1467
+      }
+    ]
+  },
+  "/media/codevalanche/1.1.93/video-editor-detail-light.webp": {
+    "width": 1467,
+    "height": 1156,
+    "candidates": [
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-light-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-light-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-light.webp",
+        "width": 1467
+      }
+    ]
+  },
+  "/media/codevalanche/1.1.93/video-editor-detail-dark.webp": {
+    "width": 1467,
+    "height": 1156,
+    "candidates": [
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-dark-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/media/codevalanche/1.1.93/video-editor-detail-dark.webp",
+        "width": 1467
+      }
+    ]
   }
 }

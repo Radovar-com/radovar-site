@@ -11,7 +11,7 @@ const image = `${site}/radovar-social-20261016.png`;
 const pages = [
   { route: '/', title: 'Radovar | Makers of Codevalanche, an AI coding workspace', description: 'Radovar builds software that keeps people in charge of AI agents. Discover Codevalanche, our desktop workspace for AI-assisted development.' },
   { route: '/company/', title: 'About Radovar | Radovar', description: 'Radovar is the software company behind Codevalanche. Our mission is to make work with AI agents something people can understand, check and trust.' },
-  { route: '/codevalanche/', title: 'Codevalanche | Radovar', description: 'Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, and a review of every change in one window.' },
+  { route: '/codevalanche/', title: 'Codevalanche | Radovar', description: 'Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, a review of every change, an arcade and a video editor in one window.' },
   { route: '/docs/', title: 'Getting started with Codevalanche | Radovar', description: 'How to open a local project, connect a supported coding runtime, give an agent a task, and review the changes in Codevalanche.' },
   { route: '/security/', title: 'Security | Radovar', description: 'The boundaries between your local Codevalanche workspace, connected AI runtimes, and model providers.' },
   { route: '/privacy/', title: 'Privacy | Radovar', description: 'Who is responsible for your data at Radovar, what this website stores, how long we keep email, and what Codevalanche sends to the providers you choose.' },

@@ -7,6 +7,7 @@ import { CODEVALANCHE, SITE_DESCRIPTION, shotPath } from "./_lib/site-metadata";
 import { AppShot, Terrain } from "./_components/AppShot";
 import { LandscapeScene } from "./_components/LandscapeScene";
 import { Flight } from "./_components/Motion";
+import { WhileAgentsWork } from "./_components/WhileAgentsWork";
 import { ProductExplorer } from "./_components/ProductExplorer";
 import { Spot, type SpotName } from "./_components/Spot";
 import "./site.css";
@@ -59,6 +60,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <WhileAgentsWork />
+
         <section className="band band--dark company-section flight-host" data-analytics-section="company" id="company" aria-labelledby="company-title">
           <Flight tone="light" />
           <div className="shell">
@@ -85,6 +88,7 @@ export default function HomePage() {
                 <li>Cloud agents such as Claude Code and Codex, with your own accounts.</li>
                 <li>Supported local models that run on your own hardware.</li>
                 <li>Every changed file listed line by line, ready for your review.</li>
+                <li>An arcade and a video editor, for the minutes your agents need.</li>
               </ul>
               <div className="feature__actions">
                 <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="product_panel" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
