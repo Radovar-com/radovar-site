@@ -6,7 +6,14 @@
     <atom:link href="https://radovar.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Dated updates from Radovar, the company behind Codevalanche.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 18:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Your video now has a director that knows the project</title>
+      <link>https://radovar.com/press/video-director/</link>
+      <guid isPermaLink="false">radovar-update-2026-12-29-video-director</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>In Codevalanche 1.1.93 a video lives in a project with a goal, rules, a memory and a Coordinator. Ask that Coordinator to direct: plan the story, review your cut and propose edits you accept one by one.</description>
+    </item>
     <item>
       <title>Why did the talking portrait’s mouth snap shut?</title>
       <link>https://radovar.com/research/talking-portrait/</link>
