@@ -81,7 +81,7 @@ export default function CodevalancheOpenSourcePage() {
       <p>
         If you already use Codevalanche, you do not need to do anything. You keep downloading it from{" "}
         <a href="https://codevalanche.com" data-analytics-action="product" data-analytics-section-id="resources" data-analytics-placement="inline">codevalanche.com</a>,
-        and the app keeps updating itself. Your projects stay where they are on your computer. Your conversations, files
+        and on Windows the app keeps updating itself. On Linux you install each new package yourself. Your projects stay where they are on your computer. Your conversations, files
         and code go from your computer to the AI provider you picked, or stay on your computer if you use a local model.
         Opening the code does not open your data: what is public is how the app works, never what you do with it.
       </p>
