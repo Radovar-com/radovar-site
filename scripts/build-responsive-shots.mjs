@@ -22,6 +22,10 @@ const originals = [
   'changes-detail-dark.webp',
   'task-review-detail-light.webp',
   'task-review-detail-dark.webp',
+  'arcade-detail-light.webp',
+  'arcade-detail-dark.webp',
+  'video-editor-detail-light.webp',
+  'video-editor-detail-dark.webp',
 ];
 const widths = [640, 960];
 const webp = { quality: 85, effort: 6, smartSubsample: true };

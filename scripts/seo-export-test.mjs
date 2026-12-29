@@ -11,12 +11,13 @@ const image = `${site}/radovar-social-20261016.png`;
 const pages = [
   { route: '/', title: 'Radovar | Makers of Codevalanche, an AI coding workspace', description: 'Radovar builds software that keeps people in charge of AI agents. Discover Codevalanche, our desktop workspace for AI-assisted development.' },
   { route: '/company/', title: 'About Radovar | Radovar', description: 'Radovar is the software company behind Codevalanche. Our mission is to make work with AI agents something people can understand, check and trust.' },
-  { route: '/codevalanche/', title: 'Codevalanche | Radovar', description: 'Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, and a review of every change in one window.' },
+  { route: '/codevalanche/', title: 'Codevalanche | Radovar', description: 'Codevalanche is a desktop app for coding with AI agents: your local projects, cloud agents or local models, a review of every change, an arcade and a video editor in one window.' },
   { route: '/docs/', title: 'Getting started with Codevalanche | Radovar', description: 'How to open a local project, connect a supported coding runtime, give an agent a task, and review the changes in Codevalanche.' },
   { route: '/security/', title: 'Security | Radovar', description: 'The boundaries between your local Codevalanche workspace, connected AI runtimes, and model providers.' },
   { route: '/privacy/', title: 'Privacy | Radovar', description: 'Who is responsible for your data at Radovar, what this website stores, how long we keep email, and what Codevalanche sends to the providers you choose.' },
   { route: '/terms/', title: 'Terms | Radovar', description: 'The terms that apply to this website and to Codevalanche.' },
   { route: '/press/', title: 'Updates | Radovar', description: 'Dated updates, company facts, logos and press contact for Radovar and Codevalanche.' },
+  { route: '/press/video-director/', image: `${site}/press/video-director-social.png`, imageAlt: 'The video editor in Codevalanche, open next to the project’s Coordinator, with three suggested edits waiting for a decision.', title: 'Your video now has a director that knows the project | Radovar', description: 'In Codevalanche 1.1.93 a video lives in a project with a goal, rules, a memory and a Coordinator. Ask that Coordinator to direct: plan the story, review your cut and propose edits you accept one by one.' },
   { route: '/research/', title: 'Research | Radovar', description: 'Experiments Radovar runs on AI systems, published in full with their methods, controls, results and limits, including the results that did not work.' },
   { route: '/research/talking-portrait/', image: `${site}/research/buddy-social.png`, imageAlt: 'Two portraits. One voice. Ada and Elena, two AI-generated portraits, in consecutive frames of a scripted offline film.', title: 'Why did the talking portrait’s mouth snap shut? | Radovar', description: 'We gave two versions of an AI portrait the same speech instructions, and one mouth snapped shut in a single frame. An offline experiment with a one-minute film, every measurement and its limits.' },
   { route: '/research/wave-ai/', image: `${site}/research/wave-ai-social.png`, imageAlt: 'Can coupled oscillators act as memory for AI? Accuracy on the 64-step memory task: Wave 72.0%, GRU 76.5%, SSM 53.5%.', title: 'Wave AI: can coupled oscillators act as memory? | Radovar', description: 'Our month-long experiment testing networks of coupled oscillators as memory for AI models: the setup, the controls, every result including the negative ones, and what we will and will not claim.' },
@@ -94,7 +95,8 @@ for (const page of pages) {
   assert.equal(webPage.isPartOf['@id'], `${site}/#website`, `${page.route}: WebPage belongs to the site`);
   if (page.route !== '/') {
     const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
-    const trail = page.route.startsWith('/research/') && page.route !== '/research/' ? [`${site}/`, `${site}/research/`, canonical] : [`${site}/`, canonical];
+    const section = ['/research/', '/press/'].find(path => page.route.startsWith(path) && page.route !== path);
+    const trail = section ? [`${site}/`, `${site}${section}`, canonical] : [`${site}/`, canonical];
     assert.deepEqual(crumbs.map(item => item.item), trail, `${page.route}: breadcrumb trail`);
   }
   if (page.route === '/codevalanche/') {
@@ -136,4 +138,4 @@ assert.equal(social.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'share a
 assert.equal(social.subarray(12, 16).toString('ascii'), 'IHDR', 'share asset contains a PNG header');
 assert.equal(social.readUInt32BE(16), 1200, 'share asset is 1200px wide');
 assert.equal(social.readUInt32BE(20), 630, 'share asset is 630px high');
-console.log('PASS SEO export: 12 unique page titles/descriptions, self canonicals, route Open Graph/Twitter tags, Radovar PNG, sitemap, robots, and noindex 404.');
+console.log(`PASS SEO export: ${pages.length} unique page titles/descriptions, self canonicals, route Open Graph/Twitter tags, Radovar PNG, sitemap, robots, and noindex 404.`);

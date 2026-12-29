@@ -7,16 +7,17 @@ import { CODEVALANCHE, SITE_DESCRIPTION, shotPath } from "./_lib/site-metadata";
 import { AppShot, Terrain } from "./_components/AppShot";
 import { LandscapeScene } from "./_components/LandscapeScene";
 import { Flight } from "./_components/Motion";
+import { WhileAgentsWork } from "./_components/WhileAgentsWork";
 import { ProductExplorer } from "./_components/ProductExplorer";
 import { Spot, type SpotName } from "./_components/Spot";
 import "./site.css";
 import "./home.css";
 
 const latest: { id?: string; href: string; label: string; title: string; copy: string; spot: SpotName; tone: "sage" | "mist" | "sand" | "clay" }[] = [
+  { href: "/press/video-director/", label: "Product · 29 December 2026", title: "Your video now has a director that knows the project.", copy: "A goal, rules, a memory and a Coordinator you can ask to direct. It proposes the edits, and you keep the final cut.", spot: "summit", tone: "clay" },
   { href: "/research/talking-portrait/", label: "Research · 28 December 2026", title: "Why did the talking portrait’s mouth snap shut?", copy: "An offline experiment with AI portraits: a one-minute film, the measurements and what we do not claim.", spot: "compass", tone: "sage" },
-  { id: "press", href: "/press/codevalanche-open-source/", label: "Update · 20 December 2026", title: "Codevalanche is now open source.", copy: "The code of the desktop app is public on GitHub, so anyone can check what it does, build on it and help make it better.", spot: "news", tone: "clay" },
+  { id: "press", href: "/press/codevalanche-open-source/", label: "Update · 20 December 2026", title: "Codevalanche is now open source.", copy: "The code of the desktop app is public on GitHub, so anyone can check what it does, build on it and help make it better.", spot: "news", tone: "sand" },
   { id: "security", href: "/security/", label: "Security", title: "Your files, providers and permissions.", copy: "What stays on your PC, and what a hosted model can receive.", spot: "shield", tone: "mist" },
-  { id: "changelog_archive", href: "/changelog/", label: "Release history · June–July 2026", title: "Twenty early-access builds for Windows.", copy: "Every early-access build, its date, and the one we pulled.", spot: "archive", tone: "sand" },
 ];
 
 export default function HomePage() {
@@ -59,6 +60,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <WhileAgentsWork />
+
         <section className="band band--dark company-section flight-host" data-analytics-section="company" id="company" aria-labelledby="company-title">
           <Flight tone="light" />
           <div className="shell">
@@ -85,6 +88,7 @@ export default function HomePage() {
                 <li>Cloud agents such as Claude Code and Codex, with your own accounts.</li>
                 <li>Supported local models that run on your own hardware.</li>
                 <li>Every changed file listed line by line, ready for your review.</li>
+                <li>An arcade and a video editor, for the minutes your agents need.</li>
               </ul>
               <div className="feature__actions">
                 <a className="action-link action-link--primary" href="https://codevalanche.com" data-analytics-action="product" data-analytics-placement="product_panel" data-analytics-section-id="codevalanche">Visit codevalanche.com</a>
