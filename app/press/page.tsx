@@ -14,6 +14,7 @@ const page = {
 export const metadata = createPageMetadata(page);
 
 const news: { date: string; iso: string; kind: string; href: string; target?: string; title: string; copy: string }[] = [
+  { date: "31 December 2026", iso: "2026-12-31", kind: "Company", href: "/press/2026-year-in-review/", title: "2026, our year in review.", copy: "From the first early build in June to an arcade and a video editor in December: Radovar’s 2026 in two one-minute films, with every date written out." },
   { date: "29 December 2026", iso: "2026-12-29", kind: "Product", href: "/press/video-director/", title: "Your video now has a director that knows the project.", copy: "In Codevalanche 1.1.93 a video lives in a project with a goal, rules, a memory and a Coordinator. Ask that Coordinator to direct: plan the story, review your cut and propose edits you accept one by one." },
   { date: "28 December 2026", iso: "2026-12-28", kind: "Research", href: "/research/talking-portrait/", title: "Why did the talking portrait’s mouth snap shut?", copy: "We gave two versions of an AI portrait the same speech instructions, and one mouth snapped shut in a single frame. An offline experiment with a one-minute film, every measurement and its limits." },
   { date: "20 December 2026", iso: "2026-12-20", kind: "Company", href: "/press/codevalanche-open-source/", title: "Codevalanche is now open source.", copy: "The code of the Codevalanche desktop app is public on GitHub under the Apache License 2.0. Why we opened it, what changes for the people who use it, and how to take part." },

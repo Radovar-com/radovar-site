@@ -6,7 +6,14 @@
     <atom:link href="https://radovar.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Dated updates from Radovar, the company behind Codevalanche.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <item>
+      <title>2026, our year in review</title>
+      <link>https://radovar.com/press/2026-year-in-review/</link>
+      <guid isPermaLink="false">radovar-update-2026-12-31-year-in-review</guid>
+      <pubDate>Thu, 31 Dec 2026 17:00:00 GMT</pubDate>
+      <description>From the first early build in June to an arcade and a video editor in December: Radovar’s 2026 in two one-minute films, with every date written out.</description>
+    </item>
     <item>
       <title>Your video now has a director that knows the project</title>
       <link>https://radovar.com/press/video-director/</link>
