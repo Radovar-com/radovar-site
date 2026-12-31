@@ -33,6 +33,7 @@
 - [Research: why did the talking portrait’s mouth snap shut?](https://radovar.com/research/talking-portrait/): an offline experiment with AI portraits, with a film, measurements and limits. It is not a Codevalanche feature.
 - [Research: can coupled oscillators act as memory for AI?](https://radovar.com/research/wave-ai/): a month-long experiment with its setup, controls, results and limits.
 - [Release history](https://radovar.com/changelog/): the early-access builds of June and July 2026 and their dates.
+- [2026, our year in review](https://radovar.com/press/2026-year-in-review/): two one-minute films and the dated milestones of 2026.
 - [Your video now has a director that knows the project](https://radovar.com/press/video-director/): how a video in Codevalanche 1.1.93 works inside a project with a goal, rules, a memory and a Coordinator, with its limits.
 - [Codevalanche is now open source](https://radovar.com/press/codevalanche-open-source/): why the desktop app's code is public and how to take part.
 - [Updates](https://radovar.com/press/): dated updates, company facts and logos.
