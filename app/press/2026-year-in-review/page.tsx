@@ -94,7 +94,7 @@ export default function YearInReview2026Page() {
         <video controls playsInline preload="none" poster={`${film}/codevalanche.webp`} width={1600} height={900} aria-label="Codevalanche 2026, our year in review. A 58-second film with music. Its text is written out below.">
           <source src={`${film}/codevalanche.mp4`} type="video/mp4" />
         </video>
-        <figcaption>58 seconds, with music and no speech. The app scenes are recordings of the real app.</figcaption>
+        <figcaption>58 seconds, with music and no speech. The app scenes are recordings of the real app. <a href="https://www.youtube.com/watch?v=yXdFI7YGjKg" rel="noopener">Watch it on YouTube</a>.</figcaption>
       </figure>
       <ul>
         <li><strong>28 public releases in 10 weeks,</strong> from 1.0.0 on 20 October to 1.1.93 on 29 December.</li>
